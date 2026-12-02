@@ -850,7 +850,7 @@ function openPresent(g,i){g.classList.remove('shake');void g.getBBox();g.classLi
 addEventListener('scroll',()=>{if(popEl){popEl.remove();popEl=null}},{passive:true});
 
 /* station 1: official videos, pre-loaded, covered by a visualiser */
-const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30],4:['eH3giaIzONA',30,60],5:['9bZkp7q19f0',0,30]};
+const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30],4:['eH3giaIzONA',30,60],5:['9bZkp7q19f0',3,33]};
 let ytApi=null,ytStarted=false,YP={},ytReady=0,ytCur=null;
 const ytLoad=()=>ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}));
 function ytInit(){if(ytStarted)return;ytStarted=true;ytLoad().then(()=>{for(const n of [1,2,3,4,5]){const [id,st,en]=YTC[n];
