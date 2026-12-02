@@ -38,6 +38,6 @@ If YouTube is blocked too, play the same songs from Spotify or another music app
 
 ## Troubleshooting
 
-- **Blank page or missing pictures:** make sure you unzipped first, and that `index.html` and `intro.mp4` are in the same folder.
+- **Blank page or missing pictures:** make sure you unzipped first, and that `index.html`, `intro.mp4` and `vlh-long-story-short.mp4` are in the same folder.
 - **A work laptop won't open local files in the browser:** try another browser, or have a teammate whose laptop works share their screen.
 - **Start over:** press *Reset game* at the top of the page.

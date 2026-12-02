@@ -234,6 +234,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .mmwin{margin-top:14px;text-align:center;font:800 20px Inter;background:linear-gradient(135deg,#F5B400,#ffd84d);color:#2a0a20;border-radius:14px;padding:14px}
 .mmwin span{font:900 40px Archivo;vertical-align:middle;margin-left:6px}
 .code.dec{transition:background .3s,color .3s}.code.dec.lock{background:#0f5132;color:#b6ffd1;box-shadow:0 0 0 4px #2fa36b,0 0 30px rgba(47,163,107,.6)}
+.hub-vid{margin:0 0 16px;max-width:720px}.hub-vid video{display:block;width:100%;aspect-ratio:1716/908;border-radius:12px;background:#000}
 .hub-steps{margin:0 0 16px;padding-left:22px;display:grid;gap:6px}.hub-go{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;border-radius:12px;padding:0 20px;font-weight:800}
 .rbs{display:grid;gap:12px}
 .rb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--chip);border-radius:16px;padding:12px;border:2px solid transparent}
@@ -755,6 +756,7 @@ const b4=`<div class="card"><p style="margin-top:0">🚨 The fleet controller cr
 /* S5: Riddle 1 (Matej's Virtual Learning Hub) */
 const b5=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> (VLH). Hidden inside it is <b>Riddle 1</b>, and solving it gives you this station's letter.</p>
 <p><b>One VLH per breakout room, please!</b> Only one person opens it and shares their screen, so the whole team works through it together. While it loads, someone else can keep sharing the Word Hunt.</p>
+<div class="hub-vid"><p style="margin:0 0 8px;font-weight:800">🎬 Long story short: how the VLH works (17 sec)</p><video src="vlh-long-story-short.mp4" controls preload="metadata" playsinline muted></video><p class="hint" style="margin:6px 0 0">You just click from one hotspot to the next.</p></div>
 <ol class="hub-steps"><li>Nominate one person in your group to open the VLH (button below) and share their screen with the team.</li><li>Click <b>Join the stream</b>, then go to the level.</li><li>Once you're inside the virtual environment, click the <b>KION-coloured bubble</b> in the centre of the screen to open the tutorial.</li><li>Read the text and watch the video there.</li><li>From then on, just follow the hotspots: go to the next hotspot, click its bubble to open it, and keep going until you reach the end.</li><li>Still have questions after the tutorial? You can request support.</li><li>Keep a pen and paper or OneNote ready, solve <b>Riddle 1</b>, then come back here and scan its letter at the bottom of this station.</li></ol>
 <a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub (one person only)</a>
 <p class="hint">Keep the VLH open after this riddle: Riddle 2 (station 6) is in the same session.</p></div>`;
