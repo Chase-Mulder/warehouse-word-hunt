@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Warehouse Word Hunt</title>
 <script>
 /* Images are served from this site's img/ folder. Dynamic image addresses are mapped here;
@@ -32,9 +33,9 @@ window.__LOC={"https://flagcdn.com/w40/de.png":"upload-1/img/flag-w40-de-6b8fb.p
    PICTURE: night warehouse hero with KION racks, fireworks overhead and an AGV hauling a gift
    COLOUR and TYPE: KION berry #730E4D leads, deep night berry ground, gold accent, Linde red; Archivo wide + Inter
    LAYOUT: hero, sticky letter board, station map, one station open at a time, card studio */
-:root{color-scheme:light dark;--berry:#730E4D;--berry2:#9B1466;--night:#1f0518;--night2:#2d0a24;--gold:#F5B400;--red:#D2232A;--ice:#fff;
+:root{color-scheme:dark;--berry:#730E4D;--berry2:#9B1466;--night:#1f0518;--night2:#2d0a24;--gold:#F5B400;--red:#D2232A;--ice:#fff;
 --bg:light-dark(#f7f0f4,#160412);--panel:light-dark(#ffffff,#260a1f);--ink:light-dark(#2a0a20,#f6e9f1);--soft:light-dark(#6d5565,#c9acbf);--line:light-dark(#ead7e2,#4a1d3e);--chip:light-dark(#f3e6ee,#3a1230)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.wide{font-family:Archivo,Inter,sans-serif;font-stretch:125%;line-height:1.05;text-wrap:balance;margin:0}
@@ -105,7 +106,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .st{position:relative;text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
 .st:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(115,14,77,.22)}
 .st .no{font:900 13px Inter;color:var(--berry2);letter-spacing:.02em}
-:root[data-theme=dark] .st .no{color:#ff8fcf}
+:root .st .no{color:#ff8fcf}
 .st h3{font-size:19px}.st p{margin:0;color:var(--soft);font-size:14px;font-weight:400}
 .st .ic{font-size:30px;line-height:1}
 .st{overflow:hidden;padding-top:74px}
@@ -233,6 +234,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .mmwin{margin-top:14px;text-align:center;font:800 20px Inter;background:linear-gradient(135deg,#F5B400,#ffd84d);color:#2a0a20;border-radius:14px;padding:14px}
 .mmwin span{font:900 40px Archivo;vertical-align:middle;margin-left:6px}
 .code.dec{transition:background .3s,color .3s}.code.dec.lock{background:#0f5132;color:#b6ffd1;box-shadow:0 0 0 4px #2fa36b,0 0 30px rgba(47,163,107,.6)}
+.hub-steps{margin:0 0 16px;padding-left:22px;display:grid;gap:6px}.hub-go{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;border-radius:12px;padding:0 20px;font-weight:800}
 .rbs{display:grid;gap:12px}
 .rb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--chip);border-radius:16px;padding:12px;border:2px solid transparent}
 .rb.ok{border-color:#2fa36b;background:light-dark(#e7f8ee,#123d26)}
@@ -268,8 +270,10 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opt{background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;border:2px solid transparent;text-align:left}
 .opt.sel{border-color:var(--berry2);background:light-dark(#fbe3f1,#5a1a48)}
+.opt.ok{border-color:#2fa36b;background:#1e7a4c;color:#fff}.opt.bad{border-color:#D2232A;background:#8e1a20;color:#fff}
+.opt.ok::after{content:"  ✓"}.opt.bad::after{content:"  ✗"}
 .tag{font:800 12px Inter;color:var(--berry2);margin-left:6px}
-:root[data-theme=dark] .tag{color:#ff8fcf}
+:root .tag{color:#ff8fcf}
 .pix{display:grid;grid-template-columns:70px repeat(3,46px);gap:5px;align-items:center}
 .pix div{height:40px;border-radius:7px;background:var(--chip);display:grid;place-items:center;font-weight:800;font-size:13px}
 .pix .h{background:none}.pix .on{background:var(--berry);color:#fff;animation:pop .3s}
@@ -670,8 +674,8 @@ const S=[
  {ic:'💰',t:'The Price Is Right',by:'Game by Sandra',d:'Guess real shelf prices from around the world and beat Elfie and Big Nick!'},
  {ic:'💎',t:'Who Wants to Be a Millionaire?',by:'Quiz by Danny',d:'Six festive questions, three lifelines, one million-dollar letter.'},
  {ic:'🔐',t:'The Missing Code',by:'Puzzle by Danny',d:'Decode the AGV fleet\'s ID plates and solve the controller\'s equation.'},
- {ic:'🌍',t:'Greetings Around the World',by:'Puzzle by Matej',d:'Match eight festive greetings to their countries.'},
- {ic:'🎭',t:'Two Truths and a Fake',by:'Puzzle by Matej',d:'Tap the fake tradition and hear what the AI hosts think!'},
+ {ic:'🧠',t:'Riddle 1: Virtual Learning Hub',by:'Riddle by Matej',d:'Step into Matej\'s Virtual Learning Hub, solve Riddle 1 and bring its letter back.'},
+ {ic:'🔎',t:'Riddle 2: Virtual Learning Hub',by:'Riddle by Matej',d:'Head back into the Virtual Learning Hub, crack Riddle 2 and bring its letter back.'},
  {ic:'🧩',t:'Emoji Rebus',by:'Puzzle by Chase',d:'Turn emoji pairs into festive words and collect the gold letters.'},
  {ic:'♟️',t:'Checkmate in One',by:'Puzzle by Chase',d:'Play the one move that wins on the spot.'},
  {ic:'🚗',t:'Name That Car',by:'Game by Chase',d:'Real cars from around the world roll out of the fog. Name the brand, fast!'},
@@ -685,8 +689,8 @@ const hints=[
  ['Think everyday supermarket prices in that country, not tourist prices. Staples like bread, noodles and soft drinks are cheap!','The real prices: German bread €1.29, baguette €1.00, Heinz Beanz £1.80, Pocky ¥245, Kraft Mac & Cheese $1.29, Toblerone CHF 2.19, Mexican Coke MX$23, Maggi ₹14, Shin Ramyun ₩1,000, Vegemite NZ$5.49.'],
  ['Use your lifelines! The audience is usually right.','The million-dollar answer: osechi boxes come from Japan.'],
  ['Read the plates left to right: model letter, lift height, parking spot (aisle letter + row number), battery %.','A = 9, B = 8. Count only AGVs strictly above 50% charge for D.'],
- ['Wesołych Świąt is Polish, Veselé Vánoce is Czech.','The wintry word is something you throw in winter.'],
- ['The fakes are all about dates or things that are simply impossible.','Every fake is tagged with the same letter, a round one.'],
+ ['Keep a pen and paper (or OneNote) handy and write down every clue you find in the Learning Hub.','Still stuck? Ask a moderator when they visit your breakout room.'],
+ ['Keep a pen and paper (or OneNote) handy and write down every clue you find in the Learning Hub.','Still stuck? Ask a moderator when they visit your breakout room.'],
  ['Say the emoji names out loud: the third one is a pun (rain + deer).','The gold letters spell a word that means a happy shout.'],
  ['Black\'s last move: the pawn jumped from f7 to f5. A pawn on e5 can capture it "in passing".','Move the white pawn from e5 to f6.'],
  ['Look at the grille, the headlights and the overall shape as the fog clears. If you are not sure, wait a little longer: a right answer matters more than speed.','Answers: F-150 = Ford, Sportage = Kia, 3 Series = BMW, 208 = Peugeot, Seal = BYD, Model 3 = Tesla, DB5 = Aston Martin, Corolla = Toyota, Beetle = Volkswagen, 500 = Fiat, G 63 = Mercedes-Benz. Get 5 of 8 right to open the garage.'],
@@ -707,8 +711,9 @@ const Q1=[
  ['Clip 2',[['Released in?',['1976','1972','1980']],['The group comes from?',['Sweden','Germany','Belgium']],['Their international breakthrough?',['Winning Eurovision','Winning a Grammy','Singing at the Olympics']]]],
  ['Clip 3',[['Released in?',['1979','1983','1987']],['Which famous album is it on?',['Bad','Thriller','Dangerous']],['The artist was famously called?',['The King of Pop','The King of Rock','The King of Soul']]]],
  ['Clip 4',[['Released in?',['1987','1984','1991']],['The singer was born in?',['United States','United Kingdom','Canada']],['She starred in which film?',['The Bodyguard','Pretty Woman','Dirty Dancing']]]],
- ['Clip 5',[['Released in?',['1977','1980','1974']],['The band were brothers with the surname?',['Gibb','Jackson','Osmond']],['It became a hit through which film?',['Saturday Night Fever','Grease','Footloose']]]],
+ ['Clip 5',[['In which year did this song become a worldwide hit?',['2012','2010','2015']],['From which country does this performer come?',['South Korea','Japan','China']],['Which dance move made this song famous worldwide?',['The horse-riding dance','A spectacular guitar solo','A famous football chant']]]],
 ];
+const OK1=[[1,2,0],[0,0,0],[1,1,0],[0,0,0],[0,0,0]];
 const b1=`<div class="card"><div class="clips">${[1,2,3,4,5].map(n=>`<button class="clip" data-yt="${n}">▶ Clip ${n}</button>`).join('')}</div><div class="ytbox" id="ytbox">${[1,2,3,4,5].map(n=>`<div class="ytw" id="ytw${n}"><div id="ytp${n}"></div></div>`).join('')}<div class="ytcover"><canvas id="viz" width="880" height="495"></canvas><span id="ytlabel">🎛️ Warming up the jukebox…</span></div></div><button class="btn2" id="ytRev" style="margin-top:8px">👀 Reveal the video</button></div>
 <div class="grid2"><div class="card">${Q1.map(([c,qs],ci)=>`<div class="q"><b>🎵 ${c}</b>${qs.map(([q,o],qi)=>`<div style="margin:6px 0"><div style="font-size:14px;color:var(--soft)">${q}</div><div class="opts">${o.map((x,oi)=>`<button class="opt" data-q="${ci}-${qi}" data-o="${oi}">${'ABC'[oi]} · ${x}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
 <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Your answers paint the letter</h3><p class="hint" style="margin-top:0">Every answer you pick colors its column (A, B or C) in that clip's row. Five rows, one capital letter.</p>
@@ -747,28 +752,17 @@ const b4=`<div class="card"><p style="margin-top:0">🚨 The fleet controller cr
 <div class="eq" id="eq">MISSING CODE = (A + B) − (C × D) = ?</div></div>
 <div class="card"><h3 style="font-size:20px">Code ➜ letter</h3><p class="hint">The missing code is a number from 1 to 26. Count along the alphabet (A = 1, B = 2 …) to find your letter.</p><div class="abc" id="abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>`<span><small>${i+1}</small>${c}</span>`).join('')}</div></div></div>`;
 
-/* S5 */
-const GR=[["Buon Natale","W"],["Shubh Deepavali (Diwali)","L"],["Frohe Weihnachten","S"],["Wesołych Świąt","A"],["Joyeux Noël","N"],["Vrolijk Kerstfeest","L"],["Feliz Navidad","O"],["Veselé Vánoce","B"]];
-const FL=[["Germany","linear-gradient(#000 33%,#dd0000 33% 66%,#ffce00 66%)"],["France","linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)"],["Mexico","radial-gradient(circle at 50% 50%,#8a5a2b 9%,transparent 10%),linear-gradient(90deg,#006847 33%,#fff 33% 66%,#ce1126 66%)"],["Italy","linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)"],["Czech Republic","linear-gradient(to bottom right,#11457e 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top right,#11457e 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(#fff 50%,#d7141a 50%)"],["Poland","linear-gradient(#fff 50%,#dc143c 50%)"],["Netherlands","linear-gradient(#ae1c28 33%,#fff 33% 66%,#21468b 66%)"],["India","radial-gradient(circle,#06038d 11%,transparent 12%),linear-gradient(#ff9933 33%,#fff 33% 66%,#138808 66%)"]];
-const GM_OK=[2,4,6,0,7,3,5,1],GM_COL=['#D2232A','#1e6fbf','#1e9e58','#e8781e','#8c3cc8','#0f9fb0','#d61f8a','#a07800'];
-const b5=`<div class="card"><p style="margin-top:0">KION colleagues celebrate in many languages. <b>Draw a line from each greeting to the country where you'd hear it</b>: drag from a greeting to a country, or tap a greeting and then tap a country. Tap a country again to unhook its line.</p>
-<div class="gm" id="gm"><svg class="gm-lines" id="gmLines" aria-hidden="true"></svg>
-<div class="gm-col">${GR.map(([t,l],i)=>`<button class="gm-g" data-g="${i}"><span class="gm-tag">${l}</span><span class="gm-t">${t}</span><i class="gm-dot"></i></button>`).join('')}</div>
-<div class="gm-col">${FL.map(([n,bg],i)=>`<button class="gm-c" data-c="${i}"><i class="gm-dot"></i><span class="flag" style="background:${bg}"></span><span class="gm-t">${i+1}. ${n}</span></button>`).join('')}</div></div>
-<div class="read" id="read">${FL.map((_,i)=>`<span class="${i==3?'m':''}"></span>`).join('')}</div><p class="hint" style="text-align:center">Each country shows the tag letter of the greeting you matched to it. Read the tags 1 to 8 for a wintry word. Your letter is the 4th one (gold box).</p><div class="gm-msg" id="gmMsg"></div></div>`;
+/* S5: Riddle 1 (Matej's Virtual Learning Hub) */
+const b5=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> game. Hidden inside it is <b>Riddle 1</b>, and solving it gives you this station's letter.</p>
+<ol class="hub-steps"><li>Open the Virtual Learning Hub with the button below (it opens in a new tab).</li><li>Find and solve <b>Riddle 1</b>. Keep a pen and paper or OneNote ready for the working out.</li><li>Come back to this Warehouse Word Hunt tab and scan the letter at the bottom of this station.</li></ol>
+<a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub</a>
+<p class="hint">Can't connect? Ask a teammate in your breakout room to share their screen so you can follow along.</p></div>`;
 
-/* S6 */
-const SETS=[[['🍗','Japan: KFC fried chicken is a popular Christmas dinner.',0],['🧹','Norway: families hide their brooms on Christmas Eve so witches can\'t steal them.',0],['🧊','Canada: holiday trees are traditionally built out of ice blocks.',1]],
- [['📅','Diwali is always celebrated on 25 December.',1],['🪔','Diwali is known as the Festival of Lights.',0],['🕯️','At Diwali, people light little oil lamps called diyas.',0]],
- [['🧧','Lunar New Year: red envelopes with money are given as gifts.',0],['🐉','Every Lunar New Year belongs to one of 12 zodiac animals.',0],['1️⃣','Lunar New Year always falls on 1 January.',1]],
- [['🍇','Spain: people eat 12 grapes at midnight on New Year\'s Eve.',0],['🧀','France: people eat 12 different cheeses at midnight on New Year\'s Eve.',1],['🐟','Czech Republic: many families keep a live carp in the bathtub before Christmas.',0]],
- [['📺','Germany: millions watch the old British sketch “Dinner for One” on New Year\'s Eve.',0],['🎇','Germany: fireworks can be bought in shops all year round.',1],['🌟','Mexico: Las Posadas is celebrated in the nine nights before Christmas.',0]]];
-const FAKE_LINES=['Busted! That one is a total fake!','Ding ding ding! You caught the liar!','Fake news! Nicely spotted!','Ha! That is made up. Great detective work!','You got it! That is faker than a plastic Christmas tree!'];
-const TRUE_LINES=['Nope! Believe it or not, that one is true!','Wrong! That is real. The world is wonderfully weird!','Oh no, that one actually happens!','Ha ha, nope! That is a real tradition!','Not a fake! Try another one!'];
-const b6=`<div class="card"><p style="margin-top:0">🕵️ Each row hides <b>one fake</b> among two real traditions. Tap the card you think is the fake, and our AI hosts will tell you how you did. Press 🔊 to hear a card read aloud.</p>
-<div class="tt-prog" id="ttProg">${SETS.map(()=>'<i>?</i>').join('')}</div>
-${SETS.map((st,si)=>`<div class="tt-set" data-ts="${si}">${st.map(([e,x,f],ci)=>`<button class="tt" data-tt="${si}-${ci}" data-f="${f}"><span class="spk" data-say="${x.replace(/"/g,'&quot;')}" title="Read aloud">🔊</span><span class="te">${e}</span><span>${x}</span><span class="stamp">${f?'FAKE! O':'TRUE ✓'}</span></button>`).join('')}</div>`).join('')}
-<div id="ttWin" class="mmwin" hidden>🎉 All five fakes caught! Every fake stamp shows the letter <span>O</span></div></div>`;
+/* S6: Riddle 2 (Matej's Virtual Learning Hub) */
+const b6=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> game. Hidden inside it is <b>Riddle 2</b>, and solving it gives you this station's letter.</p>
+<ol class="hub-steps"><li>Open the Virtual Learning Hub with the button below (it opens in a new tab).</li><li>Find and solve <b>Riddle 2</b>. Keep a pen and paper or OneNote ready for the working out.</li><li>Come back to this Warehouse Word Hunt tab and scan the letter at the bottom of this station.</li></ol>
+<a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub</a>
+<p class="hint">Can't connect? Ask a teammate in your breakout room to share their screen so you can follow along.</p></div>`;
 
 /* S7 */
 const RB=[['🍬 + 🦯','CANDY CANE',0,'A striped sweet on every tree'],['🔥 + 🍫','HOT CHOCOLATE',0,'Warm drink for snowy days'],['🌧️ + 🦌','REINDEER',1,'Say it out loud: it is a pun!'],['🛷 + 🔔','SLEIGH BELLS',2,'They ring while Santa rides'],['🎁 + 📄','WRAPPING PAPER',1,'You tear it off on the big day']];
@@ -856,7 +850,7 @@ function openPresent(g,i){g.classList.remove('shake');void g.getBBox();g.classLi
 addEventListener('scroll',()=>{if(popEl){popEl.remove();popEl=null}},{passive:true});
 
 /* station 1: official videos, pre-loaded, covered by a visualiser */
-const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30],4:['eH3giaIzONA',30,60],5:['fNFzfwLM72c',0,30]};
+const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30],4:['eH3giaIzONA',30,60],5:['9bZkp7q19f0',0,30]};
 let ytApi=null,ytStarted=false,YP={},ytReady=0,ytCur=null;
 const ytLoad=()=>ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}));
 function ytInit(){if(ytStarted)return;ytStarted=true;ytLoad().then(()=>{for(const n of [1,2,3,4,5]){const [id,st,en]=YTC[n];
@@ -886,7 +880,9 @@ setTimeout(ytInit,1200);
 
 /* S1 logic */
 const pick1={};
-$$('#station-1 .opt').forEach(b=>b.onclick=()=>{const q=b.dataset.q;$$(`#station-1 .opt[data-q="${q}"]`).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick1[q]=+b.dataset.o;blip();
+$$('#station-1 .opt').forEach(b=>b.onclick=()=>{const q=b.dataset.q;$$(`#station-1 .opt[data-q="${q}"]`).forEach(x=>x.classList.remove('sel','ok','bad'));const [qc,qq]=q.split('-').map(Number),good=OK1[qc][qq]===+b.dataset.o;b.classList.add('sel',good?'ok':'bad');pick1[q]=+b.dataset.o;
+ if(good){[784,1047].forEach((f,k)=>tone(f,k*.08,.14,'triangle',.1));say(['Correct!','That is right!','Nailed it!','Spot on!','You got it!'][Math.floor(Math.random()*5)],{pitch:1.15,rate:1.05})}
+ else{buzz();say(['Incorrect!','Sorry, wrong answer!','Not quite!','Nope, try again!'][Math.floor(Math.random()*4)],{pitch:.8,rate:1.05})}
  for(let r=0;r<5;r++){const used=new Set([0,1,2].map(k=>pick1[r+'-'+k]).filter(v=>v!==undefined));for(let c=0;c<3;c++)$('#px'+r+c).classList.toggle('on',used.has(c))}});
 
 /* S2 logic: price is right, around-the-world shopping edition */
@@ -965,51 +961,6 @@ function calc4(){const v={};$$('[data-v]').forEach(i=>v[i.dataset.v]=i.value==='
  const n=(v.A+v.B)-(v.C*v.D);$('#eq').textContent=`MISSING CODE = (${v.A} + ${v.B}) − (${v.C} × ${v.D}) = ${n}`;
  if(n>=1&&n<=26){$$('#abc span')[n-1].classList.add('on');blip()}}
 $$('[data-v]').forEach(i=>i.oninput=calc4);
-
-/* S5 logic: draw-a-line matching */
-const gmap=Array(8).fill(null);let gmSel=null,gmDrag=null,gmMoved=false,gmDone=false,gmEnd=0;
-const gmEl=(k,i)=>$(`#gm [data-${k}="${i}"]`);
-function gmDot(el){const d=el.querySelector('.gm-dot').getBoundingClientRect(),b=$('#gm').getBoundingClientRect();return [d.left+d.width/2-b.left,d.top+d.height/2-b.top]}
-const gmPath=([x1,y1],[x2,y2])=>{const dx=Math.max(30,Math.abs(x2-x1)*.5);return `M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`};
-function gmDraw(){const sv=$('#gmLines'),box=$('#gm');if(!sv||!box.offsetWidth)return;sv.setAttribute('viewBox',`0 0 ${box.offsetWidth} ${box.offsetHeight}`);let h='';
- gmap.forEach((g,c)=>{if(g==null)return;const a=gmDot(gmEl('g',g)),b=gmDot(gmEl('c',c)),col=gmDone?'#F5B400':GM_COL[g];
-  h+=`<path d="${gmPath(a,b)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" ${gmDone?'class="gm-glow"':''}/><circle cx="${a[0]}" cy="${a[1]}" r="6" fill="${col}"/><circle cx="${b[0]}" cy="${b[1]}" r="6" fill="${col}"/>`});
- if(gmDrag&&gmDrag.pt){const src=gmDot(gmDrag.side==='g'?gmEl('g',gmDrag.i):gmEl('c',gmDrag.i)),col=gmDrag.side==='g'?GM_COL[gmDrag.i]:'#F5B400';
-  h+=`<path d="${gmDrag.side==='g'?gmPath(src,gmDrag.pt):gmPath(gmDrag.pt,src)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" opacity=".9"/><circle cx="${gmDrag.pt[0]}" cy="${gmDrag.pt[1]}" r="8" fill="${col}"/>`}
- sv.innerHTML=h}
-function renderG(){$$('#gm .gm-g').forEach(el=>{const g=+el.dataset.g,on=gmap.includes(g);el.classList.toggle('on',on);el.classList.toggle('sel',gmSel===g);el.style.setProperty('--c',GM_COL[g])});
- $$('#gm .gm-c').forEach(el=>{const c=+el.dataset.c,g=gmap[c];el.classList.toggle('on',g!=null);el.style.setProperty('--c',g!=null?GM_COL[g]:'transparent')});
- $$('#read span').forEach((sp,i)=>sp.textContent=gmap[i]!=null?GR[gmap[i]][1]:'');$('#gm').classList.toggle('done',gmDone);gmDraw()}
-function gmLink(g,c){if(gmDone)return;const k=gmap.indexOf(g);if(k>=0)gmap[k]=null;gmap[c]=g;gmSel=null;tone(660,0,.07,'triangle',.1);tone(880,.06,.1,'triangle',.1);renderG();gmCheck()}
-function gmCheck(){const n=gmap.filter(v=>v!=null).length,ok=gmap.filter((g,c)=>g===GM_OK[c]).length;
- if(n<8){$('#gmMsg').textContent=`${n} of 8 matched.`;return}
- if(ok<8){buzz();const w=gmap.map(g=>GR[g][1]).join('')===GM_OK.map(g=>GR[g][1]).join('');$('#gmMsg').textContent=w?`The word looks right, but ${8-ok} greetings with the same tag letter are in each other's country! Swap them over.`:`All 8 matched, but the word isn't right yet: ${ok} of 8 lines are correct. Tap a country to unhook its line and try again.`;return}
- gmDone=true;gmSel=null;renderG();$('#gmMsg').innerHTML='';
- const sp=$$('#read span');sp.forEach((x,i)=>setTimeout(()=>{x.classList.add('gm-pop');tone(523+i*70,0,.12,'triangle',.1);if(i===7){const r=$('#read').getBoundingClientRect();emojiBurst(r.left+r.width/2,r.top+r.height/2,['❄️','⛄','☃️','✨'],26);party(4);fanfare();say('Snowball! Snowball fight!',{pitch:1.3});
-  setTimeout(()=>{$('#gmMsg').innerHTML=`❄️ <b>SNOWBALL!</b> Every greeting found its home. Your letter is the 4th tag: <b class="gm-letter">${sp[3].textContent}</b>`;sp[3].classList.add('gm-hit');const q=sp[3].getBoundingClientRect();emojiBurst(q.left+q.width/2,q.top+q.height/2,['⚪','❄️','💥'],14);tone(180,0,.15,'sawtooth',.12)},500)}},i*160))}
-function gmStart(e,side,i){if(gmDone)return;if(e.pointerType!=='mouse'&&!e.target.closest('.gm-dot'))return;e.preventDefault();gmMoved=false;gmDrag={side,i,x0:e.clientX,y0:e.clientY,pt:null};addEventListener('pointermove',gmMove);addEventListener('pointerup',gmUp);addEventListener('pointercancel',gmUp)}
-function gmMove(e){const d=gmDrag;if(!d)return;if(!gmMoved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6)return;gmMoved=true;const b=$('#gm').getBoundingClientRect();d.pt=[e.clientX-b.left,e.clientY-b.top];
- $$('#gm .gm-hov').forEach(x=>x.classList.remove('gm-hov'));const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&t.closest(d.side==='g'?'.gm-c':'.gm-g');if(tg)tg.classList.add('gm-hov');gmDraw()}
-function gmUp(e){const d=gmDrag;removeEventListener('pointermove',gmMove);removeEventListener('pointerup',gmUp);removeEventListener('pointercancel',gmUp);gmDrag=null;$$('#gm .gm-hov').forEach(x=>x.classList.remove('gm-hov'));
- if(!d)return;if(gmMoved){gmEnd=performance.now();const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&t.closest(d.side==='g'?'.gm-c':'.gm-g');
-  if(tg){d.side==='g'?gmLink(d.i,+tg.dataset.c):gmLink(+tg.dataset.g,d.i)}else gmDraw()}
- else if(e.pointerType==='mouse'||e.target.closest('.gm-dot'))gmTap(d.side,d.i)}
-function gmTap(side,i){if(gmDone)return;
- if(side==='g'){gmSel=gmSel===i?null:i;blip();renderG();if(gmSel!=null)$('#gmMsg').textContent='Now tap the country for “'+GR[i][0]+'”.';return}
- if(gmSel!=null){gmLink(gmSel,i);return}
- if(gmap[i]!=null){gmap[i]=null;tone(330,0,.1,'triangle',.08);renderG();gmCheck()}else $('#gmMsg').textContent='Tap a greeting first, or drag from a greeting to this country.'}
-$$('#gm .gm-g').forEach(el=>{el.onpointerdown=e=>gmStart(e,'g',+el.dataset.g);el.onclick=e=>{if(e.pointerType==='mouse'||e.target.closest('.gm-dot')||performance.now()-gmEnd<350)return;gmTap('g',+el.dataset.g)}});
-$$('#gm .gm-c').forEach(el=>{el.onpointerdown=e=>gmStart(e,'c',+el.dataset.c);el.onclick=e=>{if(e.pointerType==='mouse'||e.target.closest('.gm-dot')||performance.now()-gmEnd<350)return;gmTap('c',+el.dataset.c)}});
-addEventListener('resize',gmDraw);try{new ResizeObserver(gmDraw).observe($('#gm'))}catch(e){}
-renderG();
-
-/* S6 logic: voiced truths */
-let ttFound=0;
-document.addEventListener('click',e=>{const sp=e.target.closest('.spk');if(sp){e.stopPropagation();say(sp.dataset.say,{rate:1,pitch:1});return}
- const c=e.target.closest('.tt');if(!c)return;const set=c.closest('.tt-set');if(set.classList.contains('done')||c.classList.contains('real'))return;
- if(c.dataset.f==='1'){c.classList.add('fake');set.classList.add('done');fanfare();burstAt(c,['🕵️','🎉','❌','⭐'],12);say(FAKE_LINES[ttFound%FAKE_LINES.length]);
-  $$('#ttProg i')[ttFound].textContent='O';$$('#ttProg i')[ttFound].classList.add('on');ttFound++;if(ttFound===5){$('#ttWin').hidden=false;setTimeout(()=>{jingle();party(4);say('Amazing! You caught every single fake!',{pitch:1.2})},1800)}}
- else{c.classList.add('real');boing();say(TRUE_LINES[Math.floor(Math.random()*TRUE_LINES.length)])}});
 
 /* S7 logic: emoji rebus */
 const norm=v=>v.toUpperCase().replace(/[^A-Z]/g,'');
