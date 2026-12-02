@@ -20,6 +20,7 @@ The live website is not affected by anything in this folder.
 |---|---|
 | Shift leaderboard | No shared scoreboard. When a team finishes, the timer stops; they read their time to the moderator, who keeps scores in the chat. |
 | Station 1 (Hitster) | The music clips come from YouTube, so the moderator plays them for the room (links below). Teams answer on screen as normal. |
+| Stations 5 and 6 (Riddles 1 and 2) | The riddles live in Matej's online [Virtual Learning Hub](https://streams.vagon.io/streams/ChristmasRLSMP), so they need the internet. If it won't connect, have a teammate whose connection works share their screen. |
 | Intro video | Plays from `intro.mp4` in the folder. |
 | Everything else | Same as the website, including the card studio and **Download card**. |
 
@@ -31,7 +32,7 @@ The live website is not affected by anything in this folder.
 | 2 | https://www.youtube.com/watch?v=xFrGuyw1V8s | 0:44 to 1:04 |
 | 3 | https://www.youtube.com/watch?v=Zi_XLOBDo_Y | 0:00 to 0:30 |
 | 4 | https://www.youtube.com/watch?v=eH3giaIzONA | 0:30 to 1:00 |
-| 5 | https://www.youtube.com/watch?v=fNFzfwLM72c | 0:00 to 0:30 |
+| 5 | https://www.youtube.com/watch?v=9bZkp7q19f0 | 0:04 to 0:34 |
 
 If YouTube is blocked too, play the same songs from Spotify or another music app.
 
