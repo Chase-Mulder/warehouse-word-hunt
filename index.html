@@ -675,7 +675,7 @@ const S=[
  {ic:'💎',t:'Who Wants to Be a Millionaire?',by:'Quiz by Danny',d:'Six festive questions, three lifelines, one million-dollar letter.'},
  {ic:'🔐',t:'The Missing Code',by:'Puzzle by Danny',d:'Decode the AGV fleet\'s ID plates and solve the controller\'s equation.'},
  {ic:'🧠',t:'Riddle 1: Virtual Learning Hub',by:'Riddle by Matej',d:'Step into Matej\'s Virtual Learning Hub, solve Riddle 1 and bring its letter back.'},
- {ic:'🔎',t:'Riddle 2: Virtual Learning Hub',by:'Riddle by Matej',d:'Head back into the Virtual Learning Hub, crack Riddle 2 and bring its letter back.'},
+ {ic:'🔎',t:'Riddle 2: Virtual Learning Hub',by:'Riddle by Matej',d:'Carry on in the same Virtual Learning Hub session, crack Riddle 2 and bring its letter back.'},
  {ic:'🧩',t:'Emoji Rebus',by:'Puzzle by Chase',d:'Turn emoji pairs into festive words and collect the gold letters.'},
  {ic:'♟️',t:'Checkmate in One',by:'Puzzle by Chase',d:'Play the one move that wins on the spot.'},
  {ic:'🚗',t:'Name That Car',by:'Game by Chase',d:'Real cars from around the world roll out of the fog. Name the brand, fast!'},
@@ -689,8 +689,8 @@ const hints=[
  ['Think everyday supermarket prices in that country, not tourist prices. Staples like bread, noodles and soft drinks are cheap!','The real prices: German bread €1.29, baguette €1.00, Heinz Beanz £1.80, Pocky ¥245, Kraft Mac & Cheese $1.29, Toblerone CHF 2.19, Mexican Coke MX$23, Maggi ₹14, Shin Ramyun ₩1,000, Vegemite NZ$5.49.'],
  ['Use your lifelines! The audience is usually right.','The million-dollar answer: osechi boxes come from Japan.'],
  ['Read the plates left to right: model letter, lift height, parking spot (aisle letter + row number), battery %.','A = 9, B = 8. Count only AGVs strictly above 50% charge for D.'],
- ['Keep a pen and paper (or OneNote) handy and write down every clue you find in the Learning Hub.','Still stuck? Ask a moderator when they visit your breakout room.'],
- ['Keep a pen and paper (or OneNote) handy and write down every clue you find in the Learning Hub.','Still stuck? Ask a moderator when they visit your breakout room.'],
+ ['Keep a pen and paper (or OneNote) handy and write down every clue you find in the Learning Hub.','Still stuck? Request support in the VLH, or ask a moderator when they visit your breakout room.'],
+ ['Use the same VLH session as Riddle 1 and keep following the hotspots in order.','Still stuck? Request support in the VLH, or ask a moderator when they visit your breakout room.'],
  ['Say the emoji names out loud: the third one is a pun (rain + deer).','The gold letters spell a word that means a happy shout.'],
  ['Black\'s last move: the pawn jumped from f7 to f5. A pawn on e5 can capture it "in passing".','Move the white pawn from e5 to f6.'],
  ['Look at the grille, the headlights and the overall shape as the fog clears. If you are not sure, wait a little longer: a right answer matters more than speed.','Answers: F-150 = Ford, Sportage = Kia, 3 Series = BMW, 208 = Peugeot, Seal = BYD, Model 3 = Tesla, DB5 = Aston Martin, Corolla = Toyota, Beetle = Volkswagen, 500 = Fiat, G 63 = Mercedes-Benz. Get 5 of 8 right to open the garage.'],
@@ -753,16 +753,15 @@ const b4=`<div class="card"><p style="margin-top:0">🚨 The fleet controller cr
 <div class="card"><h3 style="font-size:20px">Code ➜ letter</h3><p class="hint">The missing code is a number from 1 to 26. Count along the alphabet (A = 1, B = 2 …) to find your letter.</p><div class="abc" id="abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>`<span><small>${i+1}</small>${c}</span>`).join('')}</div></div></div>`;
 
 /* S5: Riddle 1 (Matej's Virtual Learning Hub) */
-const b5=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> game. Hidden inside it is <b>Riddle 1</b>, and solving it gives you this station's letter.</p>
-<ol class="hub-steps"><li>Open the Virtual Learning Hub with the button below (it opens in a new tab).</li><li>Find and solve <b>Riddle 1</b>. Keep a pen and paper or OneNote ready for the working out.</li><li>Come back to this Warehouse Word Hunt tab and scan the letter at the bottom of this station.</li></ol>
-<a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub</a>
-<p class="hint">Can't connect? Ask a teammate in your breakout room to share their screen so you can follow along.</p></div>`;
+const b5=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> (VLH). Hidden inside it is <b>Riddle 1</b>, and solving it gives you this station's letter.</p>
+<p><b>One VLH per breakout room, please!</b> Only one person opens it and shares their screen, so the whole team works through it together. While it loads, someone else can keep sharing the Word Hunt.</p>
+<ol class="hub-steps"><li>Nominate one person in your group to open the VLH (button below) and share their screen with the team.</li><li>Click <b>Join the stream</b>, then go to the level.</li><li>Once you're inside the virtual environment, click the <b>KION-coloured bubble</b> in the centre of the screen to open the tutorial.</li><li>Read the text and watch the video there.</li><li>From then on, just follow the hotspots: go to the next hotspot, click its bubble to open it, and keep going until you reach the end.</li><li>Still have questions after the tutorial? You can request support.</li><li>Keep a pen and paper or OneNote ready, solve <b>Riddle 1</b>, then come back here and scan its letter at the bottom of this station.</li></ol>
+<a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub (one person only)</a>
+<p class="hint">Keep the VLH open after this riddle: Riddle 2 (station 6) is in the same session.</p></div>`;
 
-/* S6: Riddle 2 (Matej's Virtual Learning Hub) */
-const b6=`<div class="card hub"><p style="margin-top:0">🎄 Our colleague <b>Matej</b> has built a <b>Virtual Learning Hub</b> game. Hidden inside it is <b>Riddle 2</b>, and solving it gives you this station's letter.</p>
-<ol class="hub-steps"><li>Open the Virtual Learning Hub with the button below (it opens in a new tab).</li><li>Find and solve <b>Riddle 2</b>. Keep a pen and paper or OneNote ready for the working out.</li><li>Come back to this Warehouse Word Hunt tab and scan the letter at the bottom of this station.</li></ol>
-<a class="btn hub-go" href="https://streams.vagon.io/streams/ChristmasRLSMP" target="_blank" rel="noopener">🚀 Open the Virtual Learning Hub</a>
-<p class="hint">Can't connect? Ask a teammate in your breakout room to share their screen so you can follow along.</p></div>`;
+/* S6: Riddle 2 (same VLH session as Riddle 1) */
+const b6=`<div class="card hub"><p style="margin-top:0">🔁 <b>Riddle 2</b> is in the same <b>Virtual Learning Hub</b> as Riddle 1, so there's no new link to open.</p>
+<ol class="hub-steps"><li>Continue in the <b>same VLH session</b> your team's screen-sharer opened for Riddle 1 (station 5). Haven't started it yet? Do station 5 first.</li><li>Keep following the hotspots: click each bubble and carry on until you find and solve <b>Riddle 2</b>.</li><li>Come back here and scan its letter at the bottom of this station.</li><li>Once you reach the <b>last hotspot</b>, please <b>close the VLH tab</b>.</li></ol></div>`;
 
 /* S7 */
 const RB=[['🍬 + 🦯','CANDY CANE',0,'A striped sweet on every tree'],['🔥 + 🍫','HOT CHOCOLATE',0,'Warm drink for snowy days'],['🌧️ + 🦌','REINDEER',1,'Say it out loud: it is a pun!'],['🛷 + 🔔','SLEIGH BELLS',2,'They ring while Santa rides'],['🎁 + 📄','WRAPPING PAPER',1,'You tear it off on the big day']];
