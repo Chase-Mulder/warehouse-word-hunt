@@ -19,7 +19,7 @@ The live website is not affected by anything in this folder.
 | Part | Offline behaviour |
 |---|---|
 | Shift leaderboard | No shared scoreboard. When a team finishes, the timer stops; they read their time to the moderator, who keeps scores in the chat. |
-| Station 1 (Hitster) | The music clips come from YouTube, so the moderator plays them for the room (links below). Teams answer on screen as normal. |
+| Station 1 (Hitster) | If the computer has internet, the clip buttons play the songs from Bilibili, the same clips as the website's China mode, video showing. With no internet, the moderator plays them for the room (links below). Teams answer on screen as normal. |
 | Stations 5 and 6 (Riddles 1 and 2) | The riddles live in Matej's online [Virtual Learning Hub](https://streams.vagon.io/streams/ChristmasRLSMP), so they need the internet. Only one person per breakout room opens the VLH (link at station 5) and shares their screen; Riddle 2 continues in that same session. Close the VLH tab after the last hotspot. |
 | Intro video | Plays from `intro.mp4` in the folder. |
 | Everything else | Same as the website, including the card studio and **Download card**. |
