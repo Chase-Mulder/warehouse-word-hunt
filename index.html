@@ -540,16 +540,20 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
   <div class="wrap">
     <div class="gate" id="gate"><div class="gate-ic">🛑</div><div><b>Stop! Activity 2 starts after all nine stations.</b><br><span id="gateN">You have 0 of 9 letters.</span> Finish the Word Hunt first, then come back here to make your New Year card.</div><button class="btn" data-back>← Back to the station map</button></div>
     <h2 class="sec-h">Activity 2: New Year card studio</h2>
-    <p class="sub">Design your team's card for 2027. Draw on it, add warehouse and festive stickers, pick a background or upload your own photo, and write your wish. Your mystery word appears on it automatically. When it looks right, press <b>Download card</b> (or take a screenshot) and share it in the main room during the last 10 minutes.</p>
+    <p class="sub">Design your team's card for 2027. Draw on it, add warehouse and festive stickers, pick a background or upload your own photo, and write your wish. When it looks right, press <b>Download card</b> (or take a screenshot) and share it in the main room during the last 10 minutes.</p>
     <div class="cs">
       <div class="cs-top">
         <div class="cs-fx">
           <button class="fxb" id="cSnow" title="Toggle falling snow on the card">❄️ <b>Make it snow</b></button>
           <button class="fxb" id="cFire" title="Launch a fireworks show on the card">🎆 <b>Fireworks</b></button>
           <button class="fxb" id="cConf" title="Drop a burst of confetti on the card">🎊 <b>Confetti</b></button>
+          <button class="fxb" id="cBall" title="Send balloons floating up the card">🎈 <b>Balloons</b></button>
+          <button class="fxb" id="cLant" title="Release glowing sky lanterns">🏮 <b>Lanterns</b></button>
+          <button class="fxb" id="cSpark" title="Make the card twinkle">✨ <b>Sparkles</b></button>
+          <button class="fxb" id="cShoot" title="Shooting stars across the sky">🌠 <b>Shooting stars</b></button>
+          <button class="fxb" id="cHeart" title="Float hearts up the card">💖 <b>Hearts</b></button>
         </div>
         <div class="cs-meta">
-          <span class="cs-clock" title="How long your team has spent on the card">⏱ <b id="ctime">00:00</b></span>
           <button class="fxb dl" id="cDl" title="Save the card as a PNG image">⬇ <b>Download card</b></button>
         </div>
       </div>
@@ -615,7 +619,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
     <p id="finTime" style="font-size:20px"></p>
     <div class="start" id="lbName" hidden><input id="lbTeamIn" placeholder="Your team name" maxlength="28" aria-label="Team name for the leaderboard"><button class="btn" id="lbSubmit">Post our time</button></div>
     <p id="lbMsg"></p>
-    <p>Now head to Activity 2 and put your word on your New Year card.</p>
+    <p>Now head to Activity 2 and make your team's New Year card.</p>
     <button class="btn" id="finBtn">Open the card studio</button>
   </div>
 </div>
@@ -1158,8 +1162,8 @@ const VEC={
 };
 const LIN='https://www.linde-mh.com/media/3D_Product/Teaser/';
 const STK=[
- ['l:BR1251_Ei20_LINDE_teaser','Linde electric forklift','w'],['l:BR391_H16D_V04_teaser','Linde diesel forklift','w'],['l:BR1254_00_X50_teaser','Linde X50 forklift','w'],['l:BR396-03_H50-H80EVO_teaser','Linde heavy forklift','w'],['l:BR1121_Ri18_LINDE_teaser','Linde reach truck','w'],['l:BR4600_N20_LINDE_teaser','Linde order picker','w'],['l:BR1173_L14-L20_teaser','Linde stacker','w'],['l:BR1132_T14_B_Linde_teaser_n','Linde pallet truck','w'],['l:BR033_M25_teaser','Linde hand pallet truck','w'],['l:8974_P60C_6xLTWX_LINDE_teaser','Linde tugger train','w'],['l:BR133-00_L-Matic_teaser','Linde L-MATIC (AGV)','w'],['l:BR5231_K-Matic_teaser','Linde K-MATIC (AGV)','w'],['l:BR8925_C-Matic-10_teaser','Linde C-MATIC (AGV)','w'],['p:lmatic','Linde L-MATIC (photo)','w'],['p:pmatic','Linde P-MATIC (photo)','w'],['l:BR1164_D12S_SF_Fenwick_teaser','Fenwick stacker','w'],['kionlogo','KION logo','w'],
- ['racking','Pallet racking','w'],['palletbox','Loaded pallet','w'],['parcel','Parcel','w'],['forklift','Cartoon forklift','w'],['agv','Cartoon AGV','w'],
+ ['l:BR5231_K-Matic_teaser','Linde K-MATIC (AGV)','w'],['l:BR8925_C-Matic-10_teaser','Linde C-MATIC (AGV)','w'],['p:lmatic','Linde L-MATIC (photo)','w'],['p:pmatic','Linde P-MATIC (photo)','w'],['kionlogo','KION logo','w'],
+ ['racking','Pallet racking','w'],['palletbox','Loaded pallet','w'],['parcel','Parcel','w'],['forklift','Cartoon forklift','w'],
  ['u:photo-1703319955806-8104553f0b92','Christmas tree','f'],['u:photo-1765185583284-68ef49da0bd8','Lit-up tree','f'],['u:photo-1647244856351-be86e25eee33','Wreath','f'],['u:photo-1512503751345-2167dfe9d2b6','Red baubles','f'],['u:photo-1543759616-24acf09895b5','Red bauble','f'],['u:photo-1669281258783-29930e777127','Gold star','f'],['u:photo-1671464100461-c1e00c2261b5','Silver bells','f'],['u:photo-1607575152608-2236fcae4ff4','Stocking','f'],['u:photo-1640083652354-5b2664e5dfae','Santa hat','f'],['u:photo-1671150590216-f138600130ce','Gift','f'],['u:photo-1669281258777-b3c4cf316598','Reindeer','f'],['u:photo-1677850116099-0c18cdd8bd55','Snow globe','f'],['u:photo-1668082623874-78c34982649d','Poinsettia','f'],['u:photo-1765752704427-29eec6dd5e51','Candy cane heart','f'],['u:photo-1729087176946-35a576cffe1c','Candle','f'],
  ['o:red','Drawn red ornament','f'],['o:gold','Drawn gold ornament','f'],['cane','Drawn candy cane','f'],['canes','Drawn candy canes','f'],
  ['u:photo-1675610682384-aaa76115742d','Chinese lantern · China','g'],['u:photo-1674671116324-fa9da4fe2918','New Year lanterns · China','g'],['u:photo-1592781959445-63e59ba0666d','Red envelope · Lunar New Year','g'],['u:photo-1636415393136-c4ae36bd3b15','Diya lamp · Diwali, India','g'],['u:photo-1762008085199-095c45d9c50a','Menorah · Hanukkah','g'],['u:photo-1701877339447-019a4fd89d96','Herrnhut star · Germany','g'],['u:photo-1480239435007-433849a15a9a','Moravian star · Germany','g'],
@@ -1210,21 +1214,41 @@ function paintBg(){bgx.clearRect(0,0,CW,CH);if(bgI===-1&&photo){const s=Math.max
 const bgThumb=i=>{const c=mkC(),g=c.getContext('2d');BGS[i][2](g);const t=mkC(240,150);t.getContext('2d').drawImage(c,0,0,240,150);return t.toDataURL('image/jpeg',.8)};
 
 /* ---------- effects ---------- */
-let flakes=[],parts=[],rockets=[],conf=[],snowOn=false,running=false;
+let flakes=[],parts=[],rockets=[],conf=[],floaty=[],spk=[],shoot=[],snowOn=false,running=false;
 function makeFlakes(){flakes=[];for(let i=0;i<260;i++)flakes.push({x:Math.random()*CW,y:Math.random()*CH,r:1.5+Math.random()*4.5,vy:.8+Math.random()*2.2,ph:Math.random()*6.28})}
 function fxStep(){const t=performance.now()/1000;
  if(snowOn)flakes.forEach(f=>{f.y+=f.vy*(f.r/3.5);f.x+=Math.sin(t+f.ph)*.7;if(f.y>CH+10){f.y=-10;f.x=Math.random()*CW}});
  rockets.forEach(r=>{r.y+=r.vy;r.vy*=.985;r.trail.push([r.x,r.y]);if(r.trail.length>14)r.trail.shift();if(r.vy>-2.2){r.dead=true;tone(180+Math.random()*80,0,.25,'sawtooth',.06);for(let i=0;i<110;i++){const a=Math.random()*6.283,s=Math.random()*7+1.5;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,c:r.c,tw:Math.random()<.3})}}});rockets=rockets.filter(r=>!r.dead);
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.09;p.l--});parts=parts.filter(p=>p.l>0);
- conf.forEach(c=>{c.x+=c.vx+Math.sin(t*3+c.ph)*1.2;c.y+=c.vy;c.rot+=c.vr});conf=conf.filter(c=>c.y<CH+30)}
+ conf.forEach(c=>{c.x+=c.vx+Math.sin(t*3+c.ph)*1.2;c.y+=c.vy;c.rot+=c.vr});conf=conf.filter(c=>c.y<CH+30);
+ floaty.forEach(b=>{b.y+=b.vy;b.x+=Math.sin(t*b.sw+b.ph)*b.am});floaty=floaty.filter(b=>b.y>-260);
+ spk.forEach(p=>p.l--);spk=spk.filter(p=>p.l>0);
+ shoot.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l--});shoot=shoot.filter(p=>p.l>0)}
 function drawFx(g){if(snowOn){g.fillStyle='#fff';flakes.forEach(f=>{g.globalAlpha=.55+f.r/12;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});g.globalAlpha=1}
  rockets.forEach(r=>{g.strokeStyle=r.c;g.lineWidth=3;g.beginPath();r.trail.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(r.x,r.y,4,0,7);g.fill()});
  parts.forEach(p=>{g.globalAlpha=Math.min(1,p.l/50)*(p.tw&&Math.random()<.4?.2:1);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fill()});g.globalAlpha=1;
- conf.forEach(c=>{g.save();g.translate(c.x,c.y);g.rotate(c.rot);g.fillStyle=c.c;g.fillRect(-8,-4,16,8);g.restore()})}
-function fxLoop(){fxStep();drawCard();if(snowOn||parts.length||rockets.length||conf.length)requestAnimationFrame(fxLoop);else{running=false;drawCard()}}
+ conf.forEach(c=>{g.save();g.translate(c.x,c.y);g.rotate(c.rot);g.fillStyle=c.c;g.fillRect(-8,-4,16,8);g.restore()});
+ floaty.forEach(b=>{g.save();g.translate(b.x,b.y);const r=b.r;
+  if(b.k==='ball'){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();g.moveTo(0,r*1.2);g.quadraticCurveTo(r*.4,r*2.2,-r*.2,r*3.2);g.stroke();
+   g.fillStyle=b.c;g.beginPath();g.ellipse(0,0,r,r*1.2,0,0,7);g.fill();g.beginPath();g.moveTo(-6,r*1.15);g.lineTo(6,r*1.15);g.lineTo(0,r*1.35);g.fill();
+   g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-r*.35,-r*.45,r*.18,r*.3,-.5,0,7);g.fill()}
+  else if(b.k==='lant'){const gl=g.createRadialGradient(0,0,4,0,0,r*2.6);gl.addColorStop(0,'rgba(255,190,80,.55)');gl.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,r*2.6,0,7);g.fill();
+   const bd=g.createLinearGradient(0,-r,0,r);bd.addColorStop(0,'#ffcf6b');bd.addColorStop(1,'#e2551f');g.fillStyle=bd;g.beginPath();g.moveTo(-r*.7,-r);g.lineTo(r*.7,-r);g.quadraticCurveTo(r*1.05,0,r*.55,r);g.lineTo(-r*.55,r);g.quadraticCurveTo(-r*1.05,0,-r*.7,-r);g.fill();
+   g.fillStyle='rgba(255,250,210,'+(.6+.4*Math.sin(performance.now()/180+b.ph))+')';g.beginPath();g.ellipse(0,r*.75,r*.25,r*.15,0,0,7);g.fill()}
+  else{g.fillStyle=b.c;g.beginPath();g.moveTo(0,r*.9);g.bezierCurveTo(-r*1.4,-r*.1,-r*.6,-r*1.2,0,-r*.4);g.bezierCurveTo(r*.6,-r*1.2,r*1.4,-r*.1,0,r*.9);g.fill()}
+  g.restore()});
+ spk.forEach(p=>{const a=Math.sin(Math.PI*p.l/p.m),s=p.s*a;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.globalAlpha=a;g.fillStyle=p.c;g.beginPath();for(let i=0;i<8;i++){const rr=i%2?s*.22:s,an=i*Math.PI/4;g.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}g.fill();g.restore()});g.globalAlpha=1;
+ shoot.forEach(p=>{const a=Math.min(1,p.l/20),gr=g.createLinearGradient(p.x,p.y,p.x-p.vx*9,p.y-p.vy*9);gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=gr;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*9,p.y-p.vy*9);g.stroke();g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(p.x,p.y,4,0,7);g.fill()})}
+function fxLoop(){fxStep();drawCard();if(snowOn||parts.length||rockets.length||conf.length||floaty.length||spk.length||shoot.length)requestAnimationFrame(fxLoop);else{running=false;drawCard()}}
 const startFx=()=>{if(!running){running=true;requestAnimationFrame(fxLoop)}};
 $('#cSnow').onclick=()=>{snowOn=!snowOn;if(snowOn&&!flakes.length)makeFlakes();$('#cSnow').classList.toggle('on',snowOn);$('#cSnow').innerHTML=snowOn?'❄️ <b>Stop the snow</b>':'❄️ <b>Make it snow</b>';[1568,1760,2093].forEach((f,i)=>tone(f,i*.08,.3,'sine',.06));startFx()};
-$('#cFire').onclick=()=>{const cols=['#F5B400','#ff5fb4','#ffffff','#7fd8ff','#2fd17a','#ff7a3c'];for(let i=0;i<6;i++)setTimeout(()=>{rockets.push({x:180+Math.random()*1240,y:CH,vy:-(17+Math.random()*6),c:cols[i%cols.length],trail:[]});tone(500,0,.3,'sine',.04);startFx()},i*380)};
+$('#cFire').onclick=()=>{const cols=['#F5B400','#ff5fb4','#ffffff','#7fd8ff','#2fd17a','#ff7a3c'];for(let i=0;i<6;i++)setTimeout(()=>{rockets.push({x:180+Math.random()*1240,y:CH,vy:-(9.5+Math.random()*4.5),c:cols[i%cols.length],trail:[]});tone(500,0,.3,'sine',.04);startFx()},i*380)};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+$('#cBall').onclick=()=>{const cols=['#e8344e','#F5B400','#2fa3e6','#2fd17a','#b14fe0','#ff7a3c','#ff5fb4'];for(let i=0;i<22;i++)floaty.push({k:'ball',x:rnd(60,CW-60),y:CH+60+rnd(0,500),vy:-rnd(2.2,3.6),r:rnd(30,48),sw:rnd(.8,1.6),am:rnd(.5,1.2),ph:rnd(0,6),c:cols[i%cols.length]});[523,659,784].forEach((f,i)=>tone(f,i*.1,.25,'sine',.06));startFx()};
+$('#cLant').onclick=()=>{for(let i=0;i<14;i++)floaty.push({k:'lant',x:rnd(80,CW-80),y:CH+40+rnd(0,700),vy:-rnd(1,1.9),r:rnd(20,34),sw:rnd(.4,.9),am:rnd(.3,.7),ph:rnd(0,6)});[392,523,659].forEach((f,i)=>tone(f,i*.18,.5,'sine',.05));startFx()};
+$('#cSpark').onclick=()=>{const cols=['#fff','#F5B400','#ffe9a8','#7fd8ff'];for(let i=0;i<90;i++){const m=rnd(40,110);spk.push({x:rnd(20,CW-20),y:rnd(20,CH-20),s:rnd(10,26),rot:rnd(0,1),c:cols[i%cols.length],m,l:m+Math.floor(rnd(0,160))})}[1568,2093,2637].forEach((f,i)=>tone(f,i*.07,.2,'sine',.05));startFx()};
+$('#cShoot').onclick=()=>{for(let i=0;i<7;i++)setTimeout(()=>{shoot.push({x:rnd(0,CW*.6),y:rnd(20,CH*.35),vx:rnd(16,24),vy:rnd(5,9),l:60});tone(1200,0,.2,'sine',.03);startFx()},i*350)};
+$('#cHeart').onclick=()=>{const cols=['#ff4d79','#ff8fb1','#e8344e','#ffb3c8'];for(let i=0;i<30;i++)floaty.push({k:'heart',x:rnd(40,CW-40),y:CH+30+rnd(0,500),vy:-rnd(2,3.4),r:rnd(18,32),sw:rnd(1,2),am:rnd(.6,1.4),ph:rnd(0,6),c:cols[i%cols.length]});[659,784,988].forEach((f,i)=>tone(f,i*.1,.25,'sine',.05));startFx()};
 $('#cConf').onclick=()=>{const cols=['#F5B400','#ff5fb4','#7fd8ff','#2fd17a','#ffffff','#b0177a'];for(let i=0;i<220;i++)conf.push({x:Math.random()*CW,y:-Math.random()*500,vx:(Math.random()-.5)*2,vy:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.3,ph:Math.random()*6,c:cols[i%cols.length]});fanfare();startFx()};
 
 /* ---------- card render ---------- */
@@ -1235,16 +1259,14 @@ function drawCard(forExport){const g=cx;g.clearRect(0,0,CW,CH);g.drawImage(bgC,0
  g.save();g.textAlign='center';g.shadowColor=dark?'rgba(255,255,255,.5)':'rgba(0,0,0,.45)';g.shadowBlur=14;g.shadowOffsetY=3;
  g.fillStyle=tc;g.font='900 96px Archivo, sans-serif';g.fillText($('#cHead').value,CW/2,250);
  g.font='500 40px Inter, sans-serif';g.globalAlpha=.92;wrapText(g,$('#cWish').value,CW/2,330,1220,54);g.globalAlpha=1;
- g.font='900 104px Archivo, sans-serif';g.fillStyle='#F5B400';g.fillText(solved.length===9?WORD:WORD.split('').map((ch,i)=>solved.includes(i)?ch:'_').join(' '),CW/2,640);
- g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle='rgba(0,0,0,.32)';g.fillRect(0,880,CW,120);g.fillStyle='#fff';g.font='700 34px Inter, sans-serif';g.fillText('From team '+(team||'?')+'  ·  KION End of Year 2026',CW/2,952);
- g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.roundRect(1356,28,214,66,16);g.fill();g.fillStyle='#F5B400';g.font='800 36px Archivo, sans-serif';g.textAlign='right';g.fillText('⏱ '+cardClock(),1548,74);g.restore();
+  g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle='rgba(0,0,0,.32)';g.fillRect(0,880,CW,120);g.fillStyle='#fff';g.font='700 34px Inter, sans-serif';g.fillText('From team '+(team||'?')+'  ·  KION End of Year 2026',CW/2,952);
+ g.restore();
  g.drawImage(inkC,0,0);if(live&&live.style!=='erase')renderStroke(g,live);
  stk.forEach((o,i)=>{g.save();g.translate(o.x,o.y);g.rotate(o.r);g.scale(o.s,o.s);drawStk(g,o.k);g.restore();
   if(i===sel&&!forExport){const b=stkBox(o);g.save();g.translate(o.x,o.y);g.rotate(o.r);g.strokeStyle='#5ec8ff';g.lineWidth=3;g.setLineDash([10,7]);g.strokeRect(-b,-b,b*2,b*2);g.setLineDash([]);g.beginPath();g.moveTo(0,-b);g.lineTo(0,-b-40);g.stroke();
    g.fillStyle='#fff';g.strokeStyle='#1f6fd1';g.lineWidth=3;g.beginPath();g.arc(0,-b-40,13,0,7);g.fill();g.stroke();g.beginPath();g.rect(b-13,b-13,26,26);g.fill();g.stroke();g.restore()}});
  drawFx(g);
  if(!forExport&&hover&&(tool==='draw'||tool==='erase')){const r=tool==='erase'?penW:Math.max(3,(penStyle==='highlighter'?penW*1.2:penStyle==='spray'?penW*1.8:penW/2));g.save();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.arc(hover[0],hover[1],r,0,7);g.stroke();g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=1;g.beginPath();g.arc(hover[0],hover[1],r+2,0,7);g.stroke();g.restore()}}
-setInterval(()=>{const c=$('#ctime');if(c)c.textContent=cardClock();if(cStart&&!running)drawCard()},1000);
 
 /* ---------- UI ---------- */
 const HINT={draw:'✏️ Draw: drag on the card to paint with the chosen pen style, size and color.',erase:'🧽 Eraser: drag over your drawing to rub it out. Stickers and the background are not affected.',select:'🖱️ Select & move: click a sticker to select it, drag to move, pull the square corner handle to resize, the round top handle to rotate. Delete key removes it.',place:'📌 Click anywhere on the card to place your sticker.'};
