@@ -124,12 +124,15 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .vinyl::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#F5B400;box-shadow:inset 0 0 0 6px #D2232A}
 .ytbox.playing .vinyl{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .ytbox.revealed .ytcover{display:none}
+#biliw{position:absolute;inset:0;z-index:1}#biliw:empty{display:none}#biliw iframe{width:100%;height:100%;border:0;display:block}
+.ytbox.bili .ytcover{pointer-events:none}
+.jukebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .plate{display:inline-block;font:900 15px/1 "Courier New",monospace;letter-spacing:.06em;background:#ffd84d;color:#1a1420;border:3px solid #1a1420;border-radius:6px;padding:6px 8px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .plate-key{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--chip);border-radius:14px;padding:12px;font-size:15px}
 .agvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
 .agvc{margin:0;position:relative;background:#fff;border-radius:16px;overflow:hidden;border:2px solid var(--line);padding-bottom:10px;text-align:center;transition:transform .2s}
 .agvc:hover{transform:translateY(-4px) rotate(-1deg)}
-.agvc img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:linear-gradient(#f4f6fa,#e3e7ee)}
+.agvc img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#fff}
 .agvc .plate{position:relative;margin-top:-18px;transform:rotate(-3deg)}
 .agvc figcaption{font:800 14px Inter;color:#2a0a20;margin-top:6px}
 .console{background:#101820;color:#d7f7ff;border-color:#223}
@@ -255,6 +258,8 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .st.done{border-color:var(--gold);background:linear-gradient(160deg,var(--panel),light-dark(#fff6d6,#3a2a05))}
 .st.done::after{content:"✓ " attr(data-l);position:absolute;top:12px;right:12px;background:var(--gold);color:#2a0a20;font:900 14px Archivo;padding:4px 9px;border-radius:999px}
 /* station */
+.gate{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#D2232A;color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:22px;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}.gate>div:nth-child(2){flex:1;min-width:220px}.gate .btn{background:#fff;color:#D2232A}.gate-ic{font-size:34px;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.gate[hidden]{display:none}
+.nextbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;border:2px dashed var(--line);font-size:15px;color:var(--soft)}
 .station{display:none;scroll-margin-top:110px}#stage,#map,#studio{scroll-margin-top:96px}.station.show{display:block;animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}}
 .shead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
@@ -533,6 +538,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 
 <section class="band" id="studio" style="background:light-dark(#f1e2eb,#200619)">
   <div class="wrap">
+    <div class="gate" id="gate"><div class="gate-ic">🛑</div><div><b>Stop! Activity 2 starts after all nine stations.</b><br><span id="gateN">You have 0 of 9 letters.</span> Finish the Word Hunt first, then come back here to make your New Year card.</div><button class="btn" data-back>← Back to the station map</button></div>
     <h2 class="sec-h">Activity 2: New Year card studio</h2>
     <p class="sub">Design your team's card for 2027. Draw on it, add warehouse and festive stickers, pick a background or upload your own photo, and write your wish. Your mystery word appears on it automatically. When it looks right, press <b>Download card</b> (or take a screenshot) and share it in the main room during the last 10 minutes.</p>
     <div class="cs">
@@ -701,7 +707,8 @@ const frame=(i,body)=>`<section class="station" id="station-${i+1}">
  <div class="shead" style="margin-top:14px"><div class="badge"><small>STATION</small>${i+1}</div><div><h2>${S[i].ic} ${S[i].t}</h2><div class="by">${S[i].by}</div></div></div>
  ${body}
  <div class="answer" id="ans${i}"><b>Your letter:</b><input maxlength="1" aria-label="Letter for station ${i+1}" id="in${i}"><button class="btnb" data-check="${i}">Scan letter</button><button class="btn2" data-hint="${i}">💡 Hint</button><span class="msg" id="msg${i}"></span></div>
- <div class="hint" id="hint${i}"></div></section>`;
+ <div class="hint" id="hint${i}"></div>
+ <div class="nextbar"><button class="btn2" data-back>← Back to the station map</button><span>Station done? Pick your next one from the map. The card studio (Activity 2) comes after all nine.</span></div></section>`;
 
 const clip=n=>`<button class="clip" data-clip="${n}">▶ Clip ${n}</button>`;
 const musicRule=`<p class="hint" style="margin:10px 0 0">🎧 Clips play right here as brand-new instrumental arrangements of the most famous public-domain melodies in the world. Captain: press play and share your computer sound in Teams (Share → include computer sound). Press the clip again to stop.</p>`;
@@ -715,7 +722,7 @@ const Q1=[
  ['Clip 5',[['In which year did this song become a worldwide hit?',['2012','2010','2015']],['From which country does this performer come?',['South Korea','Japan','China']],['Which dance move made this song famous worldwide?',['The horse-riding dance','A spectacular guitar solo','A famous football chant']]]],
 ];
 const OK1=[[1,2,0],[0,0,0],[1,1,0],[0,0,0],[0,0,0]];
-const b1=`<div class="card"><div class="clips">${[1,2,3,4,5].map(n=>`<button class="clip" data-yt="${n}">▶ Clip ${n}</button>`).join('')}</div><div class="ytbox" id="ytbox">${[1,2,3,4,5].map(n=>`<div class="ytw" id="ytw${n}"><div id="ytp${n}"></div></div>`).join('')}<div class="ytcover"><canvas id="viz" width="880" height="495"></canvas><span id="ytlabel">🎛️ Warming up the jukebox…</span></div></div><button class="btn2" id="ytRev" style="margin-top:8px">👀 Reveal the video</button></div>
+const b1=`<div class="card"><div class="clips">${[1,2,3,4,5].map(n=>`<button class="clip" data-yt="${n}">▶ Clip ${n}</button>`).join('')}</div><div class="ytbox" id="ytbox">${[1,2,3,4,5].map(n=>`<div class="ytw" id="ytw${n}"><div id="ytp${n}"></div></div>`).join('')}<div class="ytcover"><canvas id="viz" width="880" height="495"></canvas><span id="ytlabel">🎛️ Warming up the jukebox…</span></div><div id="biliw"></div></div><div class="jukebar"><button class="btn2" id="ytRev">👀 Reveal the video</button><button class="btn2" id="jukeSw"></button></div><p class="hint" id="jukeNote" style="margin:6px 0 0"></p></div>
 <div class="grid2"><div class="card">${Q1.map(([c,qs],ci)=>`<div class="q"><b>🎵 ${c}</b>${qs.map(([q,o],qi)=>`<div style="margin:6px 0"><div style="font-size:14px;color:var(--soft)">${q}</div><div class="opts">${o.map((x,oi)=>`<button class="opt" data-q="${ci}-${qi}" data-o="${oi}">${'ABC'[oi]} · ${x}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
 <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Your answers paint the letter</h3><p class="hint" style="margin-top:0">Every answer you pick colors its column (A, B or C) in that clip's row. Five rows, one capital letter.</p>
 <div class="pixwrap"><div class="pix" id="pix"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div>${[1,2,3,4,5].map(r=>`<div class="h" style="justify-content:start">Clip ${r}</div>`+[0,1,2].map(c=>`<div id="px${r-1}${c}"></div>`).join('')).join('')}</div><div class="pixex"><span class="pixex-tag">EXAMPLE</span><div class="pix pix-sm"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h" style="justify-content:start">Clip 1</div><div class="on"></div><div class="on"></div><div class="on"></div><div class="h" style="justify-content:start">Clip 2</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 3</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 4</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 5</div><div class="on"></div><div class="on"></div><div class="on"></div></div><p class="hint" style="margin:8px 0 4px">Clips 1 and 5 lit up A, B and C. Clips 2, 3 and 4 only lit up A. Together the squares paint a <b>C</b>. Your letter will be different!</p></div></div></div></div>`;
@@ -741,10 +748,10 @@ const ENC=PLAIN.replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+7)%2
 const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const ring=(r,fs,cl)=>[...AB].map((ch,i)=>{const a=(i/26)*2*Math.PI-Math.PI/2;return `<text x="${160+r*Math.cos(a)}" y="${160+r*Math.sin(a)}" font-size="${fs}" text-anchor="middle" dominant-baseline="central" class="${cl}" transform="rotate(${i*360/26} ${160+r*Math.cos(a)} ${160+r*Math.sin(a)})">${ch}</text>`}).join('');
 const LM='https://www.linde-mh.com/media/3D_Product/Teaser/';
-const FLEET=[['L-MATIC','BR133-00_L-Matic_teaser_16x9w320.png','L-06-C04-80'],['R-MATIC','BR1120_R-Matic_V02_teaser_16x9w320.png','R-09-R14-55'],['P-MATIC','BR1190_P-Matic_teaser_16x9w320.png','P-00-D01-40'],['K-MATIC','BR5231_K-Matic_teaser_16x9w320.png','K-12-K08-95'],['C-MATIC','BR8925_C-Matic-10_teaser_16x9w320.png','C-02-B03-25']];
+const FLEET=[['L-MATIC','img/linde-l-matic.jpg','L-06-C04-80'],['R-MATIC','BR1120_R-Matic_V02_teaser_16x9w320.png','R-09-R14-55'],['P-MATIC','img/linde-p-matic.jpg','P-00-D01-40'],['K-MATIC','BR5231_K-Matic_teaser_16x9w320.png','K-12-K08-95'],['C-MATIC','BR8925_C-Matic-10_teaser_16x9w320.png','C-02-B03-25']];
 const b4=`<div class="card"><p style="margin-top:0">🚨 The fleet controller crashed during the night shift and lost its <b>missing code</b>. To restart it, rebuild the code from tonight's AGV fleet. Every Linde MATIC AGV wears an ID plate that follows the fleet naming convention:</p>
 <div class="plate-key"><span class="plate">R-09-R14-55</span><span>➜</span><div><b>R</b> model letter (R = R-MATIC) · <b>09</b> max lift height in metres · <b>R14</b> parking spot (aisle R, row 14) · <b>55</b> battery charge %</div></div></div>
-<div class="agvs">${FLEET.map(([n,img,p])=>`<figure class="agvc"><img src="${LM+img}" alt="Linde ${n} automated truck" loading="lazy"><span class="plate">${p}</span><figcaption>Linde ${n}</figcaption></figure>`).join('')}</div>
+<div class="agvs">${FLEET.map(([n,img,p])=>`<figure class="agvc"><img src="${img.includes('/')?img:LM+img}" alt="Linde ${n} automated truck" loading="lazy"><span class="plate">${p}</span><figcaption>Linde ${n}</figcaption></figure>`).join('')}</div>
 <div class="grid2"><div class="card console"><h3 style="font-size:20px;color:#7fd8ff">🖥️ Fleet controller restart console</h3>
 <label>A · max lift height of the R-MATIC<input type="number" data-v="A" inputmode="numeric"></label>
 <label>B · row number where the K-MATIC is parked<input type="number" data-v="B" inputmode="numeric"></label>
@@ -790,11 +797,12 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(b){location.hash='map';$('#map').scrollIntoView({behavior:'smooth'})}});
 
 /* answers */
+function gateUI(){const g=document.getElementById('gate');if(!g)return;g.hidden=solved.length>=9;const n=document.getElementById('gateN');if(n)n.textContent='Your team has '+solved.length+' of 9 letters.'}
 function markSolved(i,anim){if(!solved.includes(i)){solved.push(i);store.set('solved',solved)}
  const t=$('#t'+i);t.textContent=WORD[i];t.classList.add('on');const cr=$('#cr'+i);if(cr){cr.classList.add('on');const tx=cr.querySelector('text');tx.textContent=WORD[i];tx.classList.remove('q')}const m=$('#m'+i);m.classList.add('done');m.dataset.l=WORD[i];
- const inp=$('#in'+i);inp.value=WORD[i];$('#msg'+i).textContent='✅ Letter locked in!';
+ const inp=$('#in'+i);inp.value=WORD[i];$('#msg'+i).textContent=solved.length<9?'✅ Letter locked in! Head back to the station map for the next one ('+solved.length+' of 9).':'✅ Letter locked in! All nine done!';gateUI();
  if(anim){drawCard();jingle();party(4);burstAt($('#t'+i),['🎉','⭐','🎆','✨','🥳'],18);if(solved.length===9)setTimeout(finale,1500)}}
-solved.forEach(i=>markSolved(i,false));
+solved.forEach(i=>markSolved(i,false));gateUI();
 document.addEventListener('click',e=>{const c=e.target.closest('[data-check]');if(c){const i=+c.dataset.check,v=$('#in'+i).value.trim().toUpperCase();
  if(v===WORD[i])markSolved(i,true);else{buzz();say(['Beep boop. Wrong letter!','Nice try, human!','Fleet control says no!','Access denied! Try again!'][Math.floor(Math.random()*4)],{pitch:.3,rate:1.1});const a=$('#ans'+i);a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');$('#msg'+i).textContent=v?'❌ Fleet control rejects that letter.':'Type a letter first.'}}
  const h=e.target.closest('[data-hint]');if(h){const i=+h.dataset.hint,el=$('#hint'+i),n=+(el.dataset.n||0);if(n<2){el.innerHTML+=`<div>💡 ${hints[i][n]}</div>`;el.dataset.n=n+1}}});
@@ -853,14 +861,20 @@ addEventListener('scroll',()=>{if(popEl){popEl.remove();popEl=null}},{passive:tr
 /* station 1: official videos, pre-loaded, covered by a visualiser */
 const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30],4:['eH3giaIzONA',30,60],5:['9bZkp7q19f0',4,34]};
 let ytApi=null,ytStarted=false,YP={},ytReady=0,ytCur=null;
-const ytLoad=()=>ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}));
-function ytInit(){if(ytStarted)return;ytStarted=true;ytLoad().then(()=>{for(const n of [1,2,3,4,5]){const [id,st,en]=YTC[n];
+/* China fallback: YouTube is blocked in mainland China, so the same five songs can play from Bilibili instead.
+   Picked automatically for China time zones, or when YouTube hasn't loaded after 8 s, or by the button / ?jukebox=bili */
+const BILI={1:['BV1qD4y1j7As',0,30],2:['BV1ua41137ei',44,64],3:['BV11d4y1f7wz',0,30],4:['BV1ZN411o7xA',32,62],5:['BV1vx411F7vs',4,34]};
+const CN_TZ=['Asia/Shanghai','Asia/Chongqing','Asia/Chungking','Asia/Harbin','Asia/Urumqi','Asia/Kashgar','PRC'];
+let juke=(()=>{try{const q=new URLSearchParams(location.search).get('jukebox');if(q)return q==='bili'?'bili':'yt';const m=store.get('juke','');if(m)return m;return CN_TZ.includes(Intl.DateTimeFormat().resolvedOptions().timeZone)?'bili':'yt'}catch(e){return 'yt'}})();
+let biliT=null;
+const ytLoad=()=>ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>ytBlocked();document.head.appendChild(sc)}));
+function ytInit(){if(ytStarted)return;ytStarted=true;setTimeout(()=>{if(!ytReady)ytBlocked()},8000);ytLoad().then(()=>{for(const n of [1,2,3,4,5]){const [id,st,en]=YTC[n];
  YP[n]=new YT.Player('ytp'+n,{width:'100%',height:'100%',videoId:id,playerVars:{start:st,end:en,controls:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,mute:1},events:{
   onReady:e=>{const p=e.target;p.mute();p.playVideo();setTimeout(()=>{if(ytCur!==n){p.pauseVideo();p.seekTo(st,true)}},1500);ytReady++;if(ytReady===5&&!ytCur)$('#ytlabel').textContent='🎛️ Jukebox ready! Press a clip.'},
   onStateChange:e=>{if(e.data===0&&ytCur===n)ytStop()},
   onError:e=>{if(ytCur===n){$('#ytlabel').textContent='Clip '+n+' cannot play here (YouTube error '+e.data+'). Ask Sandra to play it in the main room.';ytStop(true)}}}})}})}
-function ytStop(keep){if(ytCur&&YP[ytCur]){try{YP[ytCur].pauseVideo();YP[ytCur].seekTo(YTC[ytCur][1],true)}catch(e){}}ytCur=null;$('#ytbox').classList.remove('playing');$$('[data-yt]').forEach(b=>{b.classList.remove('playing');b.textContent='▶ Clip '+b.dataset.yt});if(!keep)$('#ytlabel').textContent='🎛️ Press a clip to play a mystery track'}
-function ytPlay(n,btn){if(ytCur===n){ytStop();return}ytStop();stopMusic();const p=YP[n];
+function ytStop(keep){clearTimeout(biliT);const bw=$('#biliw');if(bw)bw.innerHTML='';if(ytCur&&YP[ytCur]){try{YP[ytCur].pauseVideo();YP[ytCur].seekTo(YTC[ytCur][1],true)}catch(e){}}ytCur=null;$('#ytbox').classList.remove('playing');$$('[data-yt]').forEach(b=>{b.classList.remove('playing');b.textContent='▶ Clip '+b.dataset.yt});if(!keep)$('#ytlabel').textContent='🎛️ Press a clip to play a mystery track';jukeUI()}
+function ytPlay(n,btn){if(ytCur===n){ytStop();return}if(juke==='bili'){biliPlay(n,btn);return}ytStop();stopMusic();const p=YP[n];
  if(!p||!p.playVideo){$('#ytlabel').textContent='🎛️ Jukebox still warming up… try again in a second!';ytInit();return}
  $$('.ytw').forEach(d=>d.classList.toggle('cur',d.id==='ytw'+n));$('#ytbox').classList.remove('revealed');$('#ytRev').textContent='👀 Reveal the video';
  try{p.seekTo(YTC[n][1],true);p.unMute();p.setVolume(100);p.playVideo()}catch(e){}
@@ -868,7 +882,28 @@ function ytPlay(n,btn){if(ytCur===n){ytStop();return}ytStop();stopMusic();const 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b)ytPlay(+b.dataset.yt,b)});
 $('#ytRev').onclick=()=>{$('#ytbox').classList.toggle('revealed');const on=$('#ytbox').classList.contains('revealed');$('#ytRev').textContent=on?'🙈 Cover the video':'👀 Reveal the video';if(on)fanfare()};
 addEventListener('hashchange',()=>{if(location.hash!=='#station-1'&&ytCur)ytStop()});
-setTimeout(ytInit,1200);
+function biliPlay(n,btn){ytStop(true);stopMusic();const [bv,st,en]=BILI[n],w=$('#biliw');
+ w.innerHTML=`<iframe src="https://player.bilibili.com/player.html?bvid=${bv}&t=${st}&autoplay=1&danmaku=0&high_quality=1&muted=0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen scrolling="no" title="Mystery track ${n}"></iframe>`;
+ const f=w.querySelector('iframe');let armed=false;const arm=()=>{if(armed)return;armed=true;clearTimeout(biliT);biliT=setTimeout(()=>{if(ytCur===n)ytStop()},(en-st+2)*1000)};
+ f.onload=arm;biliT=setTimeout(arm,6000);
+ $$('.ytw').forEach(d=>d.classList.remove('cur'));$('#ytbox').classList.remove('revealed');$('#ytRev').textContent='👀 Reveal the video';
+ ytCur=n;$('#ytlabel').textContent='🎶 Mystery track '+n+' · no sound after a few seconds? Click the record once';$('#ytbox').classList.add('playing');btn.classList.add('playing');btn.textContent='■ Stop';
+ $('#jukeNote').innerHTML=`Playing from Bilibili. Still silent? <a href="https://www.bilibili.com/video/${bv}/?t=${st}" target="_blank" rel="noopener">Open clip ${n} on Bilibili ↗</a> (play from ${Math.floor(st/60)}:${String(st%60).padStart(2,'0')} for 30 seconds).`;
+ burstAt(btn,['🎵','🎶','🎤','🕺','💃'],8)}
+function jukeUI(){const b=$('#jukeSw');if(!b)return;$('#ytbox').classList.toggle('bili',juke==='bili');
+ b.textContent=juke==='bili'?'▶ Switch back to YouTube':'🇨🇳 In China / YouTube blocked? Use Bilibili';
+ if(!ytCur)$('#jukeNote').textContent=juke==='bili'?'Jukebox source: Bilibili (works in mainland China).':''}
+function setJuke(m,auto){if(juke===m)return;ytStop();juke=m;if(!auto)store.set('juke',m);
+ $('#ytlabel').textContent=m==='bili'?'🎛️ Bilibili jukebox ready! Press a clip.':(ytReady===5?'🎛️ Jukebox ready! Press a clip.':'🎛️ Warming up the jukebox…');
+ if(m==='yt')ytInit();jukeUI();introSrc()}
+function ytBlocked(){if(juke==='yt'&&!ytReady)setJuke('bili',true)}
+$('#jukeSw').onclick=()=>setJuke(juke==='bili'?'yt':'bili');
+/* the how-to-play video is on YouTube too: in Bilibili mode, play the same video from this site */
+function introSrc(){const f=document.querySelector('.howto .vf');if(!f)return;const want=juke==='bili';const isVid=!!f.querySelector('video');
+ if(want&&!isVid){f.dataset.yt=f.innerHTML;f.innerHTML='<video src="intro.mp4" controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'}
+ else if(!want&&isVid&&f.dataset.yt){f.innerHTML=f.dataset.yt}}
+jukeUI();introSrc();
+if(juke==='bili')$('#ytlabel').textContent='🎛️ Bilibili jukebox ready! Press a clip.';else setTimeout(ytInit,1200);
 {const vc=$('#viz'),vx=vc.getContext('2d'),N=48;let lv=Array(N).fill(0),t0=0;
  function viz(t){const W=vc.width,H=vc.height,on=$('#ytbox').classList.contains('playing');vx.clearRect(0,0,W,H);
   const g=vx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,W*.7);g.addColorStop(0,on?'#c2186f':'#5a1048');g.addColorStop(1,'#14031a');vx.fillStyle=g;vx.fillRect(0,0,W,H);

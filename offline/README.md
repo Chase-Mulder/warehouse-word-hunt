@@ -4,7 +4,7 @@ A backup copy of the game for the KION end-of-year event (9 December 2026). Use 
 
 The live website is not affected by anything in this folder.
 
-**Download:** [WarehouseWordHunt-Offline.zip](https://github.com/Chase-Mulder/warehouse-word-hunt/raw/main/offline/WarehouseWordHunt-Offline.zip) (about 18 MB)
+**Download:** [WarehouseWordHunt-Offline.zip](https://github.com/Chase-Mulder/warehouse-word-hunt/raw/main/offline/WarehouseWordHunt-Offline.zip) (about 26 MB)
 
 ## How to run it
 
@@ -34,7 +34,17 @@ The live website is not affected by anything in this folder.
 | 4 | https://www.youtube.com/watch?v=eH3giaIzONA | 0:30 to 1:00 |
 | 5 | https://www.youtube.com/watch?v=9bZkp7q19f0 | 0:04 to 0:34 |
 
-If YouTube is blocked too, play the same songs from Spotify or another music app.
+**In mainland China (YouTube blocked):** the live website switches station 1 to a Bilibili jukebox automatically. For the offline copy, play the same songs from Bilibili:
+
+| Clip | Bilibili | Play |
+|---|---|---|
+| 1 | https://www.bilibili.com/video/BV1qD4y1j7As/ | 0:00 to 0:30 |
+| 2 | https://www.bilibili.com/video/BV1ua41137ei/?t=44 | 0:44 to 1:04 |
+| 3 | https://www.bilibili.com/video/BV11d4y1f7wz/ | 0:00 to 0:30 |
+| 4 | https://www.bilibili.com/video/BV1ZN411o7xA/?t=32 | 0:32 to 1:02 |
+| 5 | https://www.bilibili.com/video/BV1vx411F7vs/?t=4 | 0:04 to 0:34 |
+
+If neither works, play the same songs from Spotify, QQ Music, NetEase or another music app.
 
 ## Troubleshooting
 
