@@ -26,23 +26,23 @@ The live website is not affected by anything in this folder.
 
 ### Moderator: Hitster clip links
 
-| Clip | Link | Play |
+| Clip | Link | Start |
 |---|---|---|
-| 1 | https://www.youtube.com/watch?v=dvgZkm1xWPE | 0:00 to 0:30 |
-| 2 | https://www.youtube.com/watch?v=xFrGuyw1V8s | 0:44 to 1:04 |
-| 3 | https://www.youtube.com/watch?v=Zi_XLOBDo_Y | 0:00 to 0:30 |
-| 4 | https://www.youtube.com/watch?v=eH3giaIzONA | 0:30 to 1:00 |
-| 5 | https://www.youtube.com/watch?v=9bZkp7q19f0 | 0:04 to 0:34 |
+| 1 | https://www.youtube.com/watch?v=dvgZkm1xWPE | from 0:00 |
+| 2 | https://www.youtube.com/watch?v=xFrGuyw1V8s | from 0:44 |
+| 3 | https://www.youtube.com/watch?v=Zi_XLOBDo_Y | from 0:00 |
+| 4 | https://www.youtube.com/watch?v=eH3giaIzONA | from 0:30 |
+| 5 | https://www.youtube.com/watch?v=9bZkp7q19f0 | from 0:04 |
 
 **In mainland China (YouTube blocked):** the live website switches station 1 to a Bilibili jukebox automatically. For the offline copy, play the same songs from Bilibili:
 
-| Clip | Bilibili | Play |
+| Clip | Bilibili | Start |
 |---|---|---|
-| 1 | https://www.bilibili.com/video/BV1qD4y1j7As/?t=4 | 0:04 to 0:34 |
-| 2 | https://www.bilibili.com/video/BV1Rp4y1p7yA/?t=44 | 0:44 to 1:04 |
-| 3 | https://www.bilibili.com/video/BV11d4y1f7wz/ | 0:00 to 0:30 |
-| 4 | https://www.bilibili.com/video/BV1ZN411o7xA/ | 0:00 to 0:30 |
-| 5 | https://www.bilibili.com/video/BV1vx411F7vs/?t=4 | 0:04 to 0:34 |
+| 1 | https://www.bilibili.com/video/BV1qD4y1j7As/?t=4 | from 0:04 |
+| 2 | https://www.bilibili.com/video/BV1Rp4y1p7yA/?t=44 | from 0:44 |
+| 3 | https://www.bilibili.com/video/BV11d4y1f7wz/ | from 0:00 |
+| 4 | https://www.bilibili.com/video/BV1ZN411o7xA/ | from 0:00 |
+| 5 | https://www.bilibili.com/video/BV1vx411F7vs/?t=4 | from 0:04 |
 
 If neither works, play the same songs from Spotify, QQ Music, NetEase or another music app.
 

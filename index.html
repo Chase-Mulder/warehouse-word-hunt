@@ -873,7 +873,7 @@ let juke=(()=>{try{const q=new URLSearchParams(location.search).get('jukebox');i
 let biliT=null;
 const ytLoad=()=>ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>ytBlocked();document.head.appendChild(sc)}));
 function ytInit(){if(ytStarted)return;ytStarted=true;setTimeout(()=>{if(!ytReady)ytBlocked()},8000);ytLoad().then(()=>{for(const n of [1,2,3,4,5]){const [id,st,en]=YTC[n];
- YP[n]=new YT.Player('ytp'+n,{width:'100%',height:'100%',videoId:id,playerVars:{start:st,end:en,controls:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,mute:1},events:{
+ YP[n]=new YT.Player('ytp'+n,{width:'100%',height:'100%',videoId:id,playerVars:{start:st,controls:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,mute:1},events:{
   onReady:e=>{const p=e.target;p.mute();p.playVideo();setTimeout(()=>{if(ytCur!==n){p.pauseVideo();p.seekTo(st,true)}},1500);ytReady++;if(ytReady===5&&!ytCur)$('#ytlabel').textContent='🎛️ Jukebox ready! Press a clip.'},
   onStateChange:e=>{if(e.data===0&&ytCur===n)ytStop()},
   onError:e=>{if(ytCur===n){$('#ytlabel').textContent='Clip '+n+' cannot play here (YouTube error '+e.data+'). Ask Sandra to play it in the main room.';ytStop(true)}}}})}})}
@@ -887,11 +887,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b
 addEventListener('hashchange',()=>{if(location.hash!=='#station-1'&&ytCur)ytStop()});
 function biliPlay(n,btn){ytStop(true);stopMusic();const [bv,st,en]=BILI[n],w=$('#biliw');
  w.innerHTML=`<iframe src="https://player.bilibili.com/player.html?bvid=${bv}&t=${st}&autoplay=1&danmaku=0&high_quality=1&muted=0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen scrolling="no" title="Mystery track ${n}"></iframe>`;
- const f=w.querySelector('iframe');let armed=false;const arm=()=>{if(armed)return;armed=true;clearTimeout(biliT);biliT=setTimeout(()=>{if(ytCur===n)ytStop()},(en-st+2)*1000)};
- f.onload=arm;biliT=setTimeout(arm,6000);
  $$('.ytw').forEach(d=>d.classList.remove('cur'));
  ytCur=n;$('#ytlabel').textContent='🎶 Mystery track '+n+' · name that tune!';$('#ytbox').classList.add('playing');btn.classList.add('playing');btn.textContent='■ Stop';
- $('#jukeNote').innerHTML=`Playing from Bilibili. No sound? Click the video once, or <a href="https://www.bilibili.com/video/${bv}/?t=${st}" target="_blank" rel="noopener">Open clip ${n} on Bilibili ↗</a> (play from ${Math.floor(st/60)}:${String(st%60).padStart(2,'0')} for 30 seconds).`;
+ $('#jukeNote').innerHTML=`Playing from Bilibili. No sound? Click the video once, or <a href="https://www.bilibili.com/video/${bv}/?t=${st}" target="_blank" rel="noopener">Open clip ${n} on Bilibili ↗</a> (start at ${Math.floor(st/60)}:${String(st%60).padStart(2,'0')}).`;
  burstAt(btn,['🎵','🎶','🎤','🕺','💃'],8)}
 function jukeUI(){const b=$('#jukeSw');if(!b)return;$('#ytbox').classList.toggle('bili',juke==='bili');
  b.textContent=juke==='bili'?'▶ Switch back to YouTube':'🇨🇳 In China / YouTube blocked? Use Bilibili';
