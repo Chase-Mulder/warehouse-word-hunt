@@ -125,7 +125,7 @@ button.clip.playing{background:#F5B400;color:#2a0a20}
 .ytbox.playing .vinyl{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .ytbox.revealed .ytcover{display:none}
 #biliw{position:absolute;inset:0;z-index:1}#biliw:empty{display:none}#biliw iframe{width:100%;height:100%;border:0;display:block}
-.ytbox.bili .ytcover{pointer-events:none}
+.ytbox.playing .ytcover{display:none}
 .jukebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .plate{display:inline-block;font:900 15px/1 "Courier New",monospace;letter-spacing:.06em;background:#ffd84d;color:#1a1420;border:3px solid #1a1420;border-radius:6px;padding:6px 8px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .plate-key{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--chip);border-radius:14px;padding:12px;font-size:15px}
@@ -722,7 +722,7 @@ const Q1=[
  ['Clip 5',[['In which year did this song become a worldwide hit?',['2012','2010','2015']],['From which country does this performer come?',['South Korea','Japan','China']],['Which dance move made this song famous worldwide?',['The horse-riding dance','A spectacular guitar solo','A famous football chant']]]],
 ];
 const OK1=[[1,2,0],[0,0,0],[1,1,0],[0,0,0],[0,0,0]];
-const b1=`<div class="card"><div class="clips">${[1,2,3,4,5].map(n=>`<button class="clip" data-yt="${n}">▶ Clip ${n}</button>`).join('')}</div><div class="ytbox" id="ytbox">${[1,2,3,4,5].map(n=>`<div class="ytw" id="ytw${n}"><div id="ytp${n}"></div></div>`).join('')}<div class="ytcover"><canvas id="viz" width="880" height="495"></canvas><span id="ytlabel">🎛️ Warming up the jukebox…</span></div><div id="biliw"></div></div><div class="jukebar"><button class="btn2" id="ytRev">👀 Reveal the video</button><button class="btn2" id="jukeSw"></button></div><p class="hint" id="jukeNote" style="margin:6px 0 0"></p></div>
+const b1=`<div class="card"><div class="clips">${[1,2,3,4,5].map(n=>`<button class="clip" data-yt="${n}">▶ Clip ${n}</button>`).join('')}</div><div class="ytbox" id="ytbox">${[1,2,3,4,5].map(n=>`<div class="ytw" id="ytw${n}"><div id="ytp${n}"></div></div>`).join('')}<div class="ytcover"><canvas id="viz" width="880" height="495"></canvas><span id="ytlabel">🎛️ Warming up the jukebox…</span></div><div id="biliw"></div></div><div class="jukebar"><button class="btn2" id="jukeSw"></button></div><p class="hint" id="jukeNote" style="margin:6px 0 0"></p></div>
 <div class="grid2"><div class="card">${Q1.map(([c,qs],ci)=>`<div class="q"><b>🎵 ${c}</b>${qs.map(([q,o],qi)=>`<div style="margin:6px 0"><div style="font-size:14px;color:var(--soft)">${q}</div><div class="opts">${o.map((x,oi)=>`<button class="opt" data-q="${ci}-${qi}" data-o="${oi}">${'ABC'[oi]} · ${x}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
 <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Your answers paint the letter</h3><p class="hint" style="margin-top:0">Every answer you pick colors its column (A, B or C) in that clip's row. Five rows, one capital letter.</p>
 <div class="pixwrap"><div class="pix" id="pix"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div>${[1,2,3,4,5].map(r=>`<div class="h" style="justify-content:start">Clip ${r}</div>`+[0,1,2].map(c=>`<div id="px${r-1}${c}"></div>`).join('')).join('')}</div><div class="pixex"><span class="pixex-tag">EXAMPLE</span><div class="pix pix-sm"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h" style="justify-content:start">Clip 1</div><div class="on"></div><div class="on"></div><div class="on"></div><div class="h" style="justify-content:start">Clip 2</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 3</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 4</div><div class="on"></div><div></div><div></div><div class="h" style="justify-content:start">Clip 5</div><div class="on"></div><div class="on"></div><div class="on"></div></div><p class="hint" style="margin:8px 0 4px">Clips 1 and 5 lit up A, B and C. Clips 2, 3 and 4 only lit up A. Together the squares paint a <b>C</b>. Your letter will be different!</p></div></div></div></div>`;
@@ -863,7 +863,7 @@ const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30]
 let ytApi=null,ytStarted=false,YP={},ytReady=0,ytCur=null;
 /* China fallback: YouTube is blocked in mainland China, so the same five songs can play from Bilibili instead.
    Picked automatically for China time zones, or when YouTube hasn't loaded after 8 s, or by the button / ?jukebox=bili */
-const BILI={1:['BV1qD4y1j7As',0,30],2:['BV1ua41137ei',44,64],3:['BV11d4y1f7wz',0,30],4:['BV1ZN411o7xA',32,62],5:['BV1vx411F7vs',4,34]};
+const BILI={1:['BV1qD4y1j7As',0,30],2:['BV1Rp4y1p7yA',44,64],3:['BV11d4y1f7wz',0,30],4:['BV1ZN411o7xA',0,30],5:['BV1vx411F7vs',4,34]};
 const CN_TZ=['Asia/Shanghai','Asia/Chongqing','Asia/Chungking','Asia/Harbin','Asia/Urumqi','Asia/Kashgar','PRC'];
 let juke=(()=>{try{const q=new URLSearchParams(location.search).get('jukebox');if(q)return q==='bili'?'bili':'yt';const m=store.get('juke','');if(m)return m;return CN_TZ.includes(Intl.DateTimeFormat().resolvedOptions().timeZone)?'bili':'yt'}catch(e){return 'yt'}})();
 let biliT=null;
@@ -876,19 +876,18 @@ function ytInit(){if(ytStarted)return;ytStarted=true;setTimeout(()=>{if(!ytReady
 function ytStop(keep){clearTimeout(biliT);const bw=$('#biliw');if(bw)bw.innerHTML='';if(ytCur&&YP[ytCur]){try{YP[ytCur].pauseVideo();YP[ytCur].seekTo(YTC[ytCur][1],true)}catch(e){}}ytCur=null;$('#ytbox').classList.remove('playing');$$('[data-yt]').forEach(b=>{b.classList.remove('playing');b.textContent='▶ Clip '+b.dataset.yt});if(!keep)$('#ytlabel').textContent='🎛️ Press a clip to play a mystery track';jukeUI()}
 function ytPlay(n,btn){if(ytCur===n){ytStop();return}if(juke==='bili'){biliPlay(n,btn);return}ytStop();stopMusic();const p=YP[n];
  if(!p||!p.playVideo){$('#ytlabel').textContent='🎛️ Jukebox still warming up… try again in a second!';ytInit();return}
- $$('.ytw').forEach(d=>d.classList.toggle('cur',d.id==='ytw'+n));$('#ytbox').classList.remove('revealed');$('#ytRev').textContent='👀 Reveal the video';
+ $$('.ytw').forEach(d=>d.classList.toggle('cur',d.id==='ytw'+n));
  try{p.seekTo(YTC[n][1],true);p.unMute();p.setVolume(100);p.playVideo()}catch(e){}
  ytCur=n;$('#ytlabel').textContent='🎶 Mystery track '+n+' · name that tune!';$('#ytbox').classList.add('playing');btn.classList.add('playing');btn.textContent='■ Stop';burstAt(btn,['🎵','🎶','🎤','🕺','💃'],8)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b)ytPlay(+b.dataset.yt,b)});
-$('#ytRev').onclick=()=>{$('#ytbox').classList.toggle('revealed');const on=$('#ytbox').classList.contains('revealed');$('#ytRev').textContent=on?'🙈 Cover the video':'👀 Reveal the video';if(on)fanfare()};
 addEventListener('hashchange',()=>{if(location.hash!=='#station-1'&&ytCur)ytStop()});
 function biliPlay(n,btn){ytStop(true);stopMusic();const [bv,st,en]=BILI[n],w=$('#biliw');
  w.innerHTML=`<iframe src="https://player.bilibili.com/player.html?bvid=${bv}&t=${st}&autoplay=1&danmaku=0&high_quality=1&muted=0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen scrolling="no" title="Mystery track ${n}"></iframe>`;
  const f=w.querySelector('iframe');let armed=false;const arm=()=>{if(armed)return;armed=true;clearTimeout(biliT);biliT=setTimeout(()=>{if(ytCur===n)ytStop()},(en-st+2)*1000)};
  f.onload=arm;biliT=setTimeout(arm,6000);
- $$('.ytw').forEach(d=>d.classList.remove('cur'));$('#ytbox').classList.remove('revealed');$('#ytRev').textContent='👀 Reveal the video';
- ytCur=n;$('#ytlabel').textContent='🎶 Mystery track '+n+' · no sound after a few seconds? Click the record once';$('#ytbox').classList.add('playing');btn.classList.add('playing');btn.textContent='■ Stop';
- $('#jukeNote').innerHTML=`Playing from Bilibili. Still silent? <a href="https://www.bilibili.com/video/${bv}/?t=${st}" target="_blank" rel="noopener">Open clip ${n} on Bilibili ↗</a> (play from ${Math.floor(st/60)}:${String(st%60).padStart(2,'0')} for 30 seconds).`;
+ $$('.ytw').forEach(d=>d.classList.remove('cur'));
+ ytCur=n;$('#ytlabel').textContent='🎶 Mystery track '+n+' · name that tune!';$('#ytbox').classList.add('playing');btn.classList.add('playing');btn.textContent='■ Stop';
+ $('#jukeNote').innerHTML=`Playing from Bilibili. No sound? Click the video once, or <a href="https://www.bilibili.com/video/${bv}/?t=${st}" target="_blank" rel="noopener">Open clip ${n} on Bilibili ↗</a> (play from ${Math.floor(st/60)}:${String(st%60).padStart(2,'0')} for 30 seconds).`;
  burstAt(btn,['🎵','🎶','🎤','🕺','💃'],8)}
 function jukeUI(){const b=$('#jukeSw');if(!b)return;$('#ytbox').classList.toggle('bili',juke==='bili');
  b.textContent=juke==='bili'?'▶ Switch back to YouTube':'🇨🇳 In China / YouTube blocked? Use Bilibili';

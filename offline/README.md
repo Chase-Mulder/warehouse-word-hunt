@@ -39,9 +39,9 @@ The live website is not affected by anything in this folder.
 | Clip | Bilibili | Play |
 |---|---|---|
 | 1 | https://www.bilibili.com/video/BV1qD4y1j7As/ | 0:00 to 0:30 |
-| 2 | https://www.bilibili.com/video/BV1ua41137ei/?t=44 | 0:44 to 1:04 |
+| 2 | https://www.bilibili.com/video/BV1Rp4y1p7yA/?t=44 | 0:44 to 1:04 |
 | 3 | https://www.bilibili.com/video/BV11d4y1f7wz/ | 0:00 to 0:30 |
-| 4 | https://www.bilibili.com/video/BV1ZN411o7xA/?t=32 | 0:32 to 1:02 |
+| 4 | https://www.bilibili.com/video/BV1ZN411o7xA/ | 0:00 to 0:30 |
 | 5 | https://www.bilibili.com/video/BV1vx411F7vs/?t=4 | 0:04 to 0:34 |
 
 If neither works, play the same songs from Spotify, QQ Music, NetEase or another music app.
