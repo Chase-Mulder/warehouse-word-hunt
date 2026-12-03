@@ -863,7 +863,7 @@ const YTC={1:['dvgZkm1xWPE',0,30],2:['xFrGuyw1V8s',44,64],3:['Zi_XLOBDo_Y',0,30]
 let ytApi=null,ytStarted=false,YP={},ytReady=0,ytCur=null;
 /* China fallback: YouTube is blocked in mainland China, so the same five songs can play from Bilibili instead.
    Picked automatically for China time zones, or when YouTube hasn't loaded after 8 s, or by the button / ?jukebox=bili */
-const BILI={1:['BV1qD4y1j7As',0,30],2:['BV1Rp4y1p7yA',44,64],3:['BV11d4y1f7wz',0,30],4:['BV1ZN411o7xA',0,30],5:['BV1vx411F7vs',4,34]};
+const BILI={1:['BV1qD4y1j7As',6,36],2:['BV1Rp4y1p7yA',44,64],3:['BV11d4y1f7wz',0,30],4:['BV1ZN411o7xA',0,30],5:['BV1vx411F7vs',4,34]};
 const CN_TZ=['Asia/Shanghai','Asia/Chongqing','Asia/Chungking','Asia/Harbin','Asia/Urumqi','Asia/Kashgar','PRC'];
 let juke=(()=>{try{const q=new URLSearchParams(location.search).get('jukebox');if(q)return q==='bili'?'bili':'yt';const m=store.get('juke','');if(m)return m;return CN_TZ.includes(Intl.DateTimeFormat().resolvedOptions().timeZone)?'bili':'yt'}catch(e){return 'yt'}})();
 let biliT=null;
