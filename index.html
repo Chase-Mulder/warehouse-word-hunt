@@ -901,8 +901,8 @@ function ytBlocked(){if(juke==='yt'&&!ytReady)setJuke('bili',true)}
 $('#jukeSw').onclick=()=>setJuke(juke==='bili'?'yt':'bili');
 /* the how-to-play video is on YouTube too: in Bilibili mode, play the same video from this site */
 function introSrc(){const f=document.querySelector('.howto .vf');if(!f)return;const want=juke==='bili';const isVid=!!f.querySelector('video');
- if(want&&!isVid){f.dataset.yt=f.innerHTML;f.innerHTML='<video src="intro.mp4" controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'}
- else if(!want&&isVid&&f.dataset.yt){f.innerHTML=f.dataset.yt}}
+ if(want&&!isVid){f.dataset.ythtml=f.innerHTML;f.innerHTML='<video src="intro.mp4" controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'}
+ else if(!want&&isVid&&f.dataset.ythtml){f.innerHTML=f.dataset.ythtml}}
 jukeUI();introSrc();
 if(juke==='bili')$('#ytlabel').textContent='🎛️ Bilibili jukebox ready! Press a clip.';else setTimeout(ytInit,1200);
 {const vc=$('#viz'),vx=vc.getContext('2d'),N=48;let lv=Array(N).fill(0),t0=0;
